@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#000000" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>Ranimachine</title>
+  <title>RUNiery</title>
   <style>
     :root {
       --bg: #000000;
@@ -316,10 +316,29 @@
 <body>
 
   <header>
-    <div class="brand">
-      <h1>Ranimachine</h1>
-      <span>Meta anual: 20 barras • 70 flexões</span>
+        <div class="brand" style="display:flex; flex-direction:row; align-items:center; gap:10px;">
+      <svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo RUNiery">
+        <defs>
+          <linearGradient id="runieryGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#00d285"/>
+            <stop offset="100%" stop-color="#21c4f3"/>
+          </linearGradient>
+        </defs>
+        <rect width="64" height="64" rx="16" fill="#0e1015" stroke="#232730" stroke-width="2"/>
+        <!-- Traços de velocidade -->
+        <path d="M12 22H26L23 27H9L12 22Z" fill="#00d285" opacity="0.5"/>
+        <path d="M10 31H22L19 36H7L10 31Z" fill="#21c4f3" opacity="0.7"/>
+        <!-- R estilizado em itálico atlético -->
+        <path d="M24 46L31 18H45C51 18 54 21.5 52.8 26.8C51.9 30.8 49.2 33.8 45.2 34.8L50 46H41.5L37.4 35.6H33.8L31.3 46H24ZM35.4 29.4H41.8C44 29.4 45.4 28.2 45.8 26.4C46.2 24.6 45.1 23.6 42.9 23.6H36.8L35.4 29.4Z" fill="url(#runieryGrad)"/>
+      </svg>
+      <div>
+        <h1 style="font-style:italic; letter-spacing:-0.6px; font-weight:900; line-height:1;">
+          <span style="background:linear-gradient(90deg,#00d285,#21c4f3); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">RUN</span><span style="color:#f5f7fa;">iery</span>
+        </h1>
+        <span style="font-size:10px; color:#8b93a5; font-weight:600; letter-spacing:0.3px;">Meta anual: 20 barras • 70 flexões</span>
+      </div>
     </div>
+
     <select id="monthSelect" class="month-select" onchange="changeMonth(this.value)"></select>
   </header>
 
