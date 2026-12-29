@@ -1,12 +1,1012 @@
-<!DOCTYPE NETSCAPE-Bookmark-file-1>
-<!-- This is an automatically generated file.
-     It will be read and overwritten.
-     DO NOT EDIT! -->
-<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">
-<TITLE>Bookmarks</TITLE>
-<H1>Bookmarks</H1>
-<DL><p>
-    <DT><H3 ADD_DATE="1798500833" LAST_MODIFIED="0" PERSONAL_TOOLBAR_FOLDER="true">Barra de favoritos</H3>
-    <DL><p>
-    </DL><p>
-</DL><p>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Ranimachine</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #14161a;
+      --surface-2: #1c1f26;
+      --border: #232730;
+      --text: #f5f7fa;
+      --muted: #8b93a5;
+      --accent: #00d285;
+      --cyan: #21c4f3;
+      --orange: #ff8c3a;
+      --danger: #ff4d67;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+      min-height: 100vh;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(0, 0, 0, 0.92);
+      backdrop-filter: blur(12px);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #16181d;
+    }
+    .brand { display: flex; flex-direction: column; }
+    .brand h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.4px; }
+    .brand span { font-size: 11px; color: var(--muted); font-weight: 500; margin-top: 1px; }
+
+    .month-select {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      outline: none;
+    }
+
+    main {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 14px 14px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hidden { display: none !important; }
+
+    .card {
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 18px;
+    }
+
+    .date-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 8px 10px;
+    }
+    .date-btn {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      border: none;
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+    }
+    .date-center { text-align: center; }
+    .date-center strong { font-size: 15px; display: block; }
+    .date-center small { font-size: 11px; color: var(--accent); font-weight: 600; }
+
+    .hero-card {
+      background: linear-gradient(180deg, #171a21 0%, #111317 100%);
+      border-radius: 24px;
+      padding: 20px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+    .hero-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .gauge-wrap {
+      position: relative;
+      width: 220px;
+      height: 128px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .gauge-wrap svg {
+      width: 220px;
+      height: 128px;
+      overflow: visible;
+    }
+    .gauge-value {
+      position: absolute;
+      bottom: 8px;
+      text-align: center;
+    }
+    .gauge-value .big {
+      font-size: 52px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -2px;
+    }
+    .gauge-value .sub {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .status-pill {
+      margin-top: 10px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(0, 210, 133, 0.14);
+      color: var(--accent);
+    }
+    .hero-stats {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #22262f;
+      text-align: center;
+    }
+    .hero-stats .lbl { font-size: 11px; color: var(--muted); }
+    .hero-stats .val { font-size: 17px; font-weight: 800; margin-top: 2px; }
+
+    .btn-primary {
+      width: 100%;
+      margin-top: 14px;
+      border: none;
+      border-radius: 14px;
+      padding: 13px;
+      background: var(--accent);
+      color: #04120c;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-primary:active, .step-btn:active, .timer-btn:active, .date-btn:active { transform: scale(0.96); }
+
+    .metric-card {
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 16px;
+    }
+    .metric-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .metric-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .metric-meta { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .metric-meta strong { color: var(--text); }
+
+    .progress-track {
+      height: 6px;
+      background: #232730;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .num-input {
+      flex: 1;
+      height: 44px;
+      background: #0c0e12;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      font-size: 20px;
+      font-weight: 800;
+      text-align: center;
+      outline: none;
+    }
+    .step-btn {
+      height: 44px;
+      min-width: 46px;
+      padding: 0 12px;
+      border: none;
+      border-radius: 12px;
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .step-btn.cyan { background: rgba(33, 196, 243, 0.16); color: var(--cyan); }
+    .step-btn.orange { background: rgba(255, 140, 58, 0.16); color: var(--orange); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .mini-card {
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 14px;
+    }
+    .mini-card .title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .mini-card .big {
+      font-size: 26px;
+      font-weight: 800;
+      margin: 6px 0 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    .timer-row { display: flex; gap: 5px; }
+    .timer-btn {
+      flex: 1;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 0;
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .timer-btn.stop { background: rgba(255, 77, 103, 0.15); color: var(--danger); }
+
+    .mini-input {
+      width: 100%;
+      height: 36px;
+      background: #0c0e12;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 0 10px;
+      margin-top: 6px;
+      outline: none;
+    }
+
+    .list-item {
+      width: 100%;
+      background: var(--surface);
+      border: none;
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text);
+      text-align: left;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .list-item strong { font-size: 14px; }
+    .list-item p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .badge {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+    .badge.good { background: rgba(0, 210, 133, 0.16); color: var(--accent); }
+    .badge.warn { background: rgba(255, 140, 58, 0.16); color: var(--orange); }
+
+    .bar-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 120px;
+      padding-top: 12px;
+      overflow-x: auto;
+    }
+    .bar-col {
+      min-width: 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+    .bar-pair {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 92px;
+    }
+    .bar-meta { width: 4px; background: #2c313c; border-radius: 3px; }
+    .bar-done { width: 5px; border-radius: 3px; }
+    .bar-day { font-size: 9px; color: var(--muted); }
+
+    nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: rgba(12, 14, 18, 0.96);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid #1b1e25;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      height: 66px;
+      z-index: 40;
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nav-btn svg { width: 22px; height: 22px; }
+    .nav-btn.active { color: var(--accent); }
+
+    .text-btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <h1>Ranimachine</h1>
+      <span>Meta anual: 20 barras • 70 flexões</span>
+    </div>
+    <select id="monthSelect" class="month-select" onchange="changeMonth(this.value)"></select>
+  </header>
+
+  <main>
+
+    <!-- ABA 1: HOJE -->
+    <section id="tab-hoje" style="display:flex; flex-direction:column; gap:12px;">
+
+      <div class="date-bar">
+        <button class="date-btn" onclick="shiftDay(-1)">‹</button>
+        <div class="date-center">
+          <strong id="currentDateLabel">--/--</strong>
+          <small id="currentFocusLabel">Foco do dia</small>
+        </div>
+        <button class="date-btn" onclick="shiftDay(1)">›</button>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-label">Score de Treino</div>
+        <div class="gauge-wrap">
+          <svg viewBox="0 0 220 120">
+            <path d="M 20 110 A 90 90 0 0 1 200 110" fill="none" stroke="#252933" stroke-width="14" stroke-linecap="round"/>
+            <path id="gaugeArc" d="M 20 110 A 90 90 0 0 1 200 110" fill="none" stroke="#00d285" stroke-width="14" stroke-linecap="round"
+                  stroke-dasharray="282.74" stroke-dashoffset="282.74" style="transition: stroke-dashoffset 0.45s ease, stroke 0.3s ease;"/>
+          </svg>
+          <div class="gauge-value">
+            <div id="dayPercent" class="big">0</div>
+            <div class="sub">% da meta</div>
+          </div>
+        </div>
+        <div id="dayBadge" class="status-pill">Aguardando treino</div>
+
+        <div class="hero-stats">
+          <div>
+            <div class="lbl">Nota</div>
+            <div id="dayGrade" class="val" style="color:var(--accent);">-</div>
+          </div>
+          <div>
+            <div class="lbl">Barras</div>
+            <div id="heroBarras" class="val" style="color:var(--cyan);">0/0</div>
+          </div>
+          <div>
+            <div class="lbl">Flexões</div>
+            <div id="heroFlexoes" class="val" style="color:var(--orange);">0/0</div>
+          </div>
+        </div>
+
+        <button class="btn-primary" onclick="hitMeta()">✓ Concluir Meta do Dia</button>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-head">
+          <div class="metric-title"><span class="dot" style="background:var(--cyan);"></span>Barras Fixas</div>
+          <div class="metric-meta">Meta: <strong id="metaBarras">0</strong> reps</div>
+        </div>
+        <div class="progress-track">
+          <div id="barBarras" class="progress-fill" style="width:0%; background:var(--cyan);"></div>
+        </div>
+        <div class="controls">
+          <button class="step-btn" onclick="stepInput('doneBarras', -1)">−</button>
+          <input id="doneBarras" class="num-input" type="number" min="0" inputmode="numeric" onchange="saveDay()" placeholder="0" />
+          <button class="step-btn cyan" onclick="stepInput('doneBarras', 1)">+1</button>
+          <button class="step-btn cyan" onclick="stepInput('doneBarras', 5)">+5</button>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-head">
+          <div class="metric-title"><span class="dot" style="background:var(--orange);"></span>Flexões</div>
+          <div class="metric-meta">Meta: <strong id="metaFlexoes">0</strong> reps</div>
+        </div>
+        <div class="progress-track">
+          <div id="barFlexoes" class="progress-fill" style="width:0%; background:var(--orange);"></div>
+        </div>
+        <div class="controls">
+          <button class="step-btn" onclick="stepInput('doneFlexoes', -1)">−</button>
+          <input id="doneFlexoes" class="num-input" type="number" min="0" inputmode="numeric" onchange="saveDay()" placeholder="0" />
+          <button class="step-btn orange" onclick="stepInput('doneFlexoes', 5)">+5</button>
+          <button class="step-btn orange" onclick="stepInput('doneFlexoes', 10)">+10</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <div class="title">Descanso</div>
+          <div id="timerDisplay" class="big">00:00</div>
+          <div class="timer-row">
+            <button class="timer-btn" onclick="startRest(60)">60s</button>
+            <button class="timer-btn" onclick="startRest(90)">90s</button>
+            <button class="timer-btn stop" onclick="stopRest()">✕</button>
+          </div>
+        </div>
+        <div class="mini-card">
+          <div class="title">Zepp • Sono / FC</div>
+          <input id="sleepHours" class="mini-input" type="number" step="0.5" placeholder="Sono (h)" onchange="saveDay()" />
+          <input id="rhr" class="mini-input" type="number" placeholder="FC Rep (bpm)" onchange="saveDay()" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 2: EVOLUÇÃO -->
+    <section id="tab-evolucao" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+      <div class="card">
+        <div class="hero-label">Resumo do Mês</div>
+        <div class="hero-stats" style="margin-top:8px; padding-top:8px; border-top:none;">
+          <div>
+            <div class="lbl">Nota Média</div>
+            <div id="monthAvgGrade" class="val" style="color:var(--accent);">-</div>
+          </div>
+          <div>
+            <div class="lbl">Média %</div>
+            <div id="monthAvgPct" class="val" style="color:var(--cyan);">0%</div>
+          </div>
+          <div>
+            <div class="lbl">Dias</div>
+            <div id="monthDaysDone" class="val">0</div>
+          </div>
+        </div>
+        <p id="progressionDiagnosis" style="font-size:12px; color:var(--muted); margin-top:12px; line-height:1.5; background:#0c0e12; padding:12px; border-radius:12px;">
+          Registre seus treinos para ver o diagnóstico do próximo mês.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="metric-title" style="margin-bottom:4px;"><span class="dot" style="background:var(--cyan);"></span>Barras Fixas</div>
+        <div id="chartBarras" class="bar-chart"></div>
+      </div>
+
+      <div class="card">
+        <div class="metric-title" style="margin-bottom:4px;"><span class="dot" style="background:var(--orange);"></span>Flexões</div>
+        <div id="chartFlexoes" class="bar-chart"></div>
+      </div>
+    </section>
+
+    <!-- ABA 3: MÊS -->
+    <section id="tab-calendario" class="hidden">
+      <div class="card" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <div>
+          <strong style="font-size:15px;">Plano Mensal</strong>
+          <p style="font-size:12px; color:var(--muted);">Toque em um dia para editar</p>
+        </div>
+        <button class="text-btn" onclick="exportCSV()">Exportar CSV</button>
+      </div>
+      <div id="calendarList"></div>
+    </section>
+
+    <!-- ABA 4: AJUSTES -->
+    <section id="tab-ajustes" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+      <div class="card">
+        <strong style="font-size:15px;">Gemini API (Automação)</strong>
+        <p style="font-size:12px; color:var(--muted); margin-top:4px;">Sua chave fica salva apenas neste aparelho.</p>
+        <input id="apiKeyInput" class="mini-input" style="height:44px; margin-top:12px;" type="password" placeholder="Cole sua chave AIza..." />
+        <div style="display:flex; gap:8px; margin-top:10px;">
+          <button class="btn-primary" style="margin-top:0; flex:1;" onclick="saveApiKey()">Salvar Chave</button>
+          <button class="text-btn" onclick="toggleKeyVisibility()">Ver</button>
+        </div>
+        <p id="apiKeyStatus" style="font-size:11px; color:var(--muted); margin-top:8px;">Status: nenhuma chave salva.</p>
+      </div>
+
+      <div class="card">
+        <strong style="font-size:15px;">Gerar Próximo Mês</strong>
+        <p style="font-size:12px; color:var(--muted); margin-top:4px;">Gera o próximo calendário automaticamente baseado nas suas notas deste mês.</p>
+        <button id="generateNextBtn" class="btn-primary" onclick="generateNextMonth()">Gerar Próximo Mês com IA</button>
+        <div id="generateStatus" class="hidden" style="font-size:12px; color:var(--text); margin-top:10px; padding:10px; background:#0c0e12; border-radius:10px;"></div>
+      </div>
+
+      <div class="card">
+        <strong style="font-size:15px;">Metas Finais (12 meses)</strong>
+        <div class="grid-2" style="margin-top:8px;">
+          <div>
+            <small style="font-size:11px; color:var(--muted);">Barras Fixas</small>
+            <input id="goalBarras" class="mini-input" type="number" min="1" onchange="saveGoals()" />
+          </div>
+          <div>
+            <small style="font-size:11px; color:var(--muted);">Flexões</small>
+            <input id="goalFlexoes" class="mini-input" type="number" min="1" onchange="saveGoals()" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <nav>
+    <button class="nav-btn active" id="nav-hoje" onclick="switchTab('hoje')">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+      <span>Hoje</span>
+    </button>
+    <button class="nav-btn" id="nav-evolucao" onclick="switchTab('evolucao')">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 16V9m5 7V5m5 11v-4"/></svg>
+      <span>Evolução</span>
+    </button>
+    <button class="nav-btn" id="nav-calendario" onclick="switchTab('calendario')">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+      <span>Mês</span>
+    </button>
+    <button class="nav-btn" id="nav-ajustes" onclick="switchTab('ajustes')">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15a3 3 0 100-6 3 3 0 000 6z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 110 4h-.09c-.658.003-1.25.396-1.51 1z"/></svg>
+      <span>Ajustes</span>
+    </button>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = 'ranimachine_v2_data';
+    const API_KEY_STORAGE = 'ranimachine_gemini_api_key';
+
+    const DEFAULT_STATE = {
+      goals: { barras: 20, flexoes: 70 },
+      months: {
+        '2026-12': [
+          { dia: 28, meta_barras: 3, meta_flexoes: 15, foco: 'Adaptação e técnica', done_barras: null, done_flexoes: null, sleep: null, rhr: null },
+          { dia: 29, meta_barras: 3, meta_flexoes: 16, foco: 'Consistência de base', done_barras: null, done_flexoes: null, sleep: null, rhr: null },
+          { dia: 30, meta_barras: 4, meta_flexoes: 17, foco: 'Volume controlado', done_barras: null, done_flexoes: null, sleep: null, rhr: null },
+          { dia: 31, meta_barras: 4, meta_flexoes: 18, foco: 'Fechamento de adaptação', done_barras: null, done_flexoes: null, sleep: null, rhr: null }
+        ],
+        '2027-01': Array.from({ length: 31 }, (_, i) => {
+          const d = i + 1;
+          const isLight = d % 7 === 0 || d % 7 === 4;
+          let b = 4, f = 18, foco = 'Consistência técnica';
+          if (d >= 8 && d <= 14) { b = 5; f = 20; foco = 'Primeiro ganho de volume'; }
+          else if (d >= 15 && d <= 21) { b = d % 2 === 0 ? 6 : 5; f = 22; foco = 'Consolidação'; }
+          else if (d >= 22) { b = 6; f = d >= 28 ? 25 : 24; foco = 'Pico de Janeiro'; }
+          if (isLight) { b = Math.max(2, b - 2); f = Math.max(10, Math.round(f * 0.6)); foco = 'Recuperação ativa'; }
+          return { dia: d, meta_barras: b, meta_flexoes: f, foco, done_barras: null, done_flexoes: null, sleep: null, rhr: null };
+        })
+      }
+    };
+
+    let state = loadState();
+    let currentMonth = state.months['2026-12'] ? '2026-12' : Object.keys(state.months)[0];
+    let currentDayIndex = 0;
+    let restInterval = null;
+    let restSeconds = 0;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(DEFAULT_STATE));
+      } catch {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function persistState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+    function calcScore(day) {
+      if (day.done_barras === null && day.done_flexoes === null) return { pct: 0, pb: 0, pf: 0, grade: null };
+      const db = day.done_barras || 0;
+      const df = day.done_flexoes || 0;
+      const pb = day.meta_barras > 0 ? Math.round((db / day.meta_barras) * 100) : 100;
+      const pf = day.meta_flexoes > 0 ? Math.round((df / day.meta_flexoes) * 100) : 100;
+      const pct = Math.round((pb + pf) / 2);
+      let grade = 1;
+      if (pct >= 100) grade = 5;
+      else if (pct >= 85) grade = 4;
+      else if (pct >= 70) grade = 3;
+      else if (pct >= 50) grade = 2;
+      return { pct, pb, pf, grade };
+    }
+
+    function formatMonthLabel(key) {
+      const [y, m] = key.split('-');
+      const names = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+      return `${names[Number(m) - 1]}/${y}`;
+    }
+
+    function populateMonthSelect() {
+      const sel = document.getElementById('monthSelect');
+      const keys = Object.keys(state.months).sort();
+      sel.innerHTML = keys.map(k => `<option value="${k}" ${k === currentMonth ? 'selected' : ''}>${formatMonthLabel(k)}</option>`).join('');
+    }
+
+    function changeMonth(key) { currentMonth = key; currentDayIndex = 0; renderAll(); }
+
+    function shiftDay(delta) {
+      const days = state.months[currentMonth];
+      currentDayIndex = Math.max(0, Math.min(days.length - 1, currentDayIndex + delta));
+      renderDay();
+    }
+
+    function stepInput(id, delta) {
+      const el = document.getElementById(id);
+      el.value = Math.max(0, (parseInt(el.value || '0', 10) || 0) + delta);
+      saveDay();
+    }
+
+    function hitMeta() {
+      const day = state.months[currentMonth][currentDayIndex];
+      document.getElementById('doneBarras').value = day.meta_barras;
+      document.getElementById('doneFlexoes').value = day.meta_flexoes;
+      saveDay();
+    }
+
+    function saveDay() {
+      const day = state.months[currentMonth][currentDayIndex];
+      const bVal = document.getElementById('doneBarras').value;
+      const fVal = document.getElementById('doneFlexoes').value;
+      const sVal = document.getElementById('sleepHours').value;
+      const rVal = document.getElementById('rhr').value;
+
+      day.done_barras = bVal === '' ? null : parseInt(bVal, 10);
+      day.done_flexoes = fVal === '' ? null : parseInt(fVal, 10);
+      day.sleep = sVal === '' ? null : parseFloat(sVal);
+      day.rhr = rVal === '' ? null : parseInt(rVal, 10);
+
+      persistState();
+      renderDay();
+      renderCalendar();
+    }
+
+    function renderDay() {
+      const day = state.months[currentMonth][currentDayIndex];
+      const [, m] = currentMonth.split('-');
+      document.getElementById('currentDateLabel').textContent = `${String(day.dia).padStart(2, '0')}/${m}`;
+      document.getElementById('currentFocusLabel').textContent = day.foco || 'Treino diário';
+      document.getElementById('metaBarras').textContent = day.meta_barras;
+      document.getElementById('metaFlexoes').textContent = day.meta_flexoes;
+
+      document.getElementById('doneBarras').value = day.done_barras ?? '';
+      document.getElementById('doneFlexoes').value = day.done_flexoes ?? '';
+      document.getElementById('sleepHours').value = day.sleep ?? '';
+      document.getElementById('rhr').value = day.rhr ?? '';
+
+      const { pct, pb, pf, grade } = calcScore(day);
+      document.getElementById('dayPercent').textContent = pct;
+      document.getElementById('dayGrade').textContent = grade === null ? '-' : grade;
+      document.getElementById('heroBarras').textContent = `${day.done_barras ?? 0}/${day.meta_barras}`;
+      document.getElementById('heroFlexoes').textContent = `${day.done_flexoes ?? 0}/${day.meta_flexoes}`;
+      document.getElementById('barBarras').style.width = `${Math.min(100, pb)}%`;
+      document.getElementById('barFlexoes').style.width = `${Math.min(100, pf)}%`;
+
+      const arc = document.getElementById('gaugeArc');
+      const total = 282.74;
+      arc.style.strokeDashoffset = total - (Math.min(100, pct) / 100) * total;
+
+      const badge = document.getElementById('dayBadge');
+      if (grade === null) {
+        arc.style.stroke = '#00d285';
+        badge.textContent = 'Aguardando treino';
+        badge.style.background = '#1f232b';
+        badge.style.color = '#8b93a5';
+      } else if (grade >= 5) {
+        arc.style.stroke = '#00d285';
+        badge.textContent = 'Ótimo • Meta batida';
+        badge.style.background = 'rgba(0,210,133,0.16)';
+        badge.style.color = '#00d285';
+      } else if (grade >= 3) {
+        arc.style.stroke = '#21c4f3';
+        badge.textContent = 'Bom progresso';
+        badge.style.background = 'rgba(33,196,243,0.16)';
+        badge.style.color = '#21c4f3';
+      } else {
+        arc.style.stroke = '#ff8c3a';
+        badge.textContent = 'Atenção • Abaixo da meta';
+        badge.style.background = 'rgba(255,140,58,0.16)';
+        badge.style.color = '#ff8c3a';
+      }
+    }
+
+    function updateTimerUI() {
+      const m = String(Math.floor(restSeconds / 60)).padStart(2, '0');
+      const s = String(restSeconds % 60).padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+    }
+
+    function startRest(seconds) {
+      stopRest();
+      restSeconds = seconds;
+      updateTimerUI();
+      restInterval = setInterval(() => {
+        restSeconds--;
+        if (restSeconds <= 0) {
+          stopRest();
+          if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+          document.getElementById('timerDisplay').textContent = 'GO!';
+        } else updateTimerUI();
+      }, 1000);
+    }
+
+    function stopRest() {
+      if (restInterval) clearInterval(restInterval);
+      restInterval = null;
+      restSeconds = 0;
+      updateTimerUI();
+    }
+
+    function getMonthSummary(monthKey) {
+      const days = state.months[monthKey] || [];
+      let doneDays = 0, sumGrade = 0, sumPct = 0;
+      days.forEach(d => {
+        const { pct, grade } = calcScore(d);
+        if (grade !== null) { doneDays++; sumGrade += grade; sumPct += pct; }
+      });
+      return {
+        mes: monthKey,
+        dias_totais: days.length,
+        dias_registrados: doneDays,
+        media_nota: doneDays ? Number((sumGrade / doneDays).toFixed(2)) : 0,
+        media_percentual: doneDays ? Math.round(sumPct / doneDays) : 0,
+        ultimo_meta_barras: days.length ? days[days.length - 1].meta_barras : 4,
+        ultimo_meta_flexoes: days.length ? days[days.length - 1].meta_flexoes : 18
+      };
+    }
+
+    function renderBarChart(containerId, days, metaKey, doneKey, color) {
+      const el = document.getElementById(containerId);
+      const maxVal = Math.max(1, ...days.map(d => Math.max(d[metaKey] || 0, d[doneKey] || 0)));
+      el.innerHTML = days.map(d => {
+        const mh = Math.round(((d[metaKey] || 0) / maxVal) * 88);
+        const dh = Math.round(((d[doneKey] || 0) / maxVal) * 88);
+        return `
+          <div class="bar-col">
+            <div class="bar-pair">
+              <div class="bar-meta" style="height:${mh}px"></div>
+              <div class="bar-done" style="height:${dh}px; background:${color}"></div>
+            </div>
+            <span class="bar-day">${d.dia}</span>
+          </div>`;
+      }).join('');
+    }
+
+    function renderStats() {
+      const s = getMonthSummary(currentMonth);
+      document.getElementById('monthAvgGrade').textContent = s.dias_registrados ? s.media_nota.toFixed(1) : '-';
+      document.getElementById('monthAvgPct').textContent = `${s.media_percentual}%`;
+      document.getElementById('monthDaysDone').textContent = `${s.dias_registrados}/${s.dias_totais}`;
+
+      const diag = document.getElementById('progressionDiagnosis');
+      if (!s.dias_registrados) diag.textContent = 'Registre seus treinos para ver o diagnóstico do próximo mês.';
+      else if (s.media_nota >= 4.5) diag.innerHTML = 'Excelente consistência! Média ≥ 4,5: no próximo mês o plano sobe o degrau completo.';
+      else if (s.media_nota >= 3.5) diag.innerHTML = 'Bom ritmo! Média entre 3,5 e 4,4: progressão moderada recomendada.';
+      else diag.innerHTML = 'Fase de consolidação: média abaixo de 3,5. Manter/ajustar volume antes de subir.';
+
+      const days = state.months[currentMonth];
+      renderBarChart('chartBarras', days, 'meta_barras', 'done_barras', '#21c4f3');
+      renderBarChart('chartFlexoes', days, 'meta_flexoes', 'done_flexoes', '#ff8c3a');
+    }
+
+    function renderCalendar() {
+      const days = state.months[currentMonth];
+      document.getElementById('calendarList').innerHTML = days.map((d, idx) => {
+        const { pct, grade } = calcScore(d);
+        const cls = grade === null ? 'badge' : (grade >= 4 ? 'badge good' : 'badge warn');
+        const txt = grade === null ? 'Pendente' : `${grade}/5 • ${pct}%`;
+        return `
+          <button class="list-item" onclick="openDay(${idx})">
+            <div>
+              <strong>Dia ${String(d.dia).padStart(2, '0')} • ${d.foco}</strong>
+              <p>${d.meta_barras} barras • ${d.meta_flexoes} flexões</p>
+            </div>
+            <span class="${cls}">${txt}</span>
+          </button>`;
+      }).join('');
+    }
+
+    function openDay(idx) { currentDayIndex = idx; switchTab('hoje'); renderDay(); }
+
+    function switchTab(tab) {
+      ['hoje', 'evolucao', 'calendario', 'ajustes'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+        document.getElementById(`nav-${t}`).classList.toggle('active', t === tab);
+      });
+      if (tab === 'evolucao') renderStats();
+    }
+
+    function saveApiKey() {
+      const key = document.getElementById('apiKeyInput').value.trim();
+      if (!key) localStorage.removeItem(API_KEY_STORAGE);
+      else localStorage.setItem(API_KEY_STORAGE, key);
+      updateApiKeyStatus();
+    }
+
+    function toggleKeyVisibility() {
+      const el = document.getElementById('apiKeyInput');
+      el.type = el.type === 'password' ? 'text' : 'password';
+    }
+
+    function updateApiKeyStatus() {
+      const key = localStorage.getItem(API_KEY_STORAGE);
+      const status = document.getElementById('apiKeyStatus');
+      if (key) {
+        document.getElementById('apiKeyInput').value = key;
+        status.textContent = `Status: chave salva (${key.slice(0, 6)}...${key.slice(-4)}).`;
+        status.style.color = '#00d285';
+      } else {
+        status.textContent = 'Status: nenhuma chave salva.';
+        status.style.color = '#8b93a5';
+      }
+    }
+
+    function saveGoals() {
+      state.goals.barras = Math.max(1, parseInt(document.getElementById('goalBarras').value || '20', 10));
+      state.goals.flexoes = Math.max(1, parseInt(document.getElementById('goalFlexoes').value || '70', 10));
+      persistState();
+    }
+
+    function getNextMonthInfo(monthKey) {
+      const [y, m] = monthKey.split('-').map(Number);
+      const nextY = m === 12 ? y + 1 : y;
+      const nextM = m === 12 ? 1 : m + 1;
+      return { key: `${nextY}-${String(nextM).padStart(2, '0')}`, daysInMonth: new Date(nextY, nextM, 0).getDate() };
+    }
+
+    function generateFallbackMonth(summary, daysInMonth) {
+      let stepB = 1, stepF = 3;
+      if (summary.dias_registrados > 0 && summary.media_nota < 3.5) { stepB = 0; stepF = 0; }
+      else if (summary.dias_registrados > 0 && summary.media_nota < 4.5) { stepB = 0; stepF = 2; }
+      const baseB = Math.min(state.goals.barras, summary.ultimo_meta_barras + stepB);
+      const baseF = Math.min(state.goals.flexoes, summary.ultimo_meta_flexoes + stepF);
+      return Array.from({ length: daysInMonth }, (_, i) => {
+        const d = i + 1;
+        const isLight = d % 7 === 0 || d % 7 === 4;
+        return {
+          dia: d,
+          meta_barras: isLight ? Math.max(2, baseB - 2) : baseB,
+          meta_flexoes: isLight ? Math.max(10, Math.round(baseF * 0.6)) : baseF,
+          foco: isLight ? 'Recuperação ativa' : 'Progressão mensal',
+          done_barras: null, done_flexoes: null, sleep: null, rhr: null
+        };
+      });
+    }
+
+    async function generateNextMonth() {
+      const statusEl = document.getElementById('generateStatus');
+      const btn = document.getElementById('generateNextBtn');
+      statusEl.classList.remove('hidden');
+      btn.disabled = true;
+
+      const apiKey = localStorage.getItem(API_KEY_STORAGE);
+      const summary = getMonthSummary(currentMonth);
+      const { key: nextKey, daysInMonth } = getNextMonthInfo(currentMonth);
+
+      try {
+        let newDays;
+        if (!apiKey) {
+          statusEl.textContent = 'Sem chave salva. Aplicando progressão automática...';
+          newDays = generateFallbackMonth(summary, daysInMonth);
+        } else {
+          statusEl.textContent = `Consultando Gemini API para gerar ${formatMonthLabel(nextKey)}...`;
+          const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent';
+          const payload = {
+            systemInstruction: { parts: [{ text: `Você é um treinador físico. Gere metas diárias graduais de barras fixas e flexões rumo a ${state.goals.barras} barras e ${state.goals.flexoes} flexões em 12 meses.` }] },
+            contents: [{ role: 'user', parts: [{ text: `Gere ${daysInMonth} dias para ${nextKey}. Resumo anterior: ${JSON.stringify(summary)}` }] }],
+            generationConfig: {
+              responseMimeType: 'application/json',
+              responseSchema: {
+                type: 'ARRAY',
+                items: {
+                  type: 'OBJECT',
+                  properties: { dia: { type: 'INTEGER' }, meta_barras: { type: 'INTEGER' }, meta_flexoes: { type: 'INTEGER' }, foco: { type: 'STRING' } },
+                  required: ['dia', 'meta_barras', 'meta_flexoes', 'foco']
+                }
+              }
+            }
+          };
+          const resp = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+            body: JSON.stringify(payload)
+          });
+          if (!resp.ok) throw new Error(`Erro HTTP ${resp.status}`);
+          const data = await resp.json();
+          const parsed = JSON.parse(data.candidates?.[0]?.content?.parts?.[0]?.text || '[]');
+          newDays = parsed.map(x => ({ dia: x.dia, meta_barras: x.meta_barras, meta_flexoes: x.meta_flexoes, foco: x.foco || 'Treino diário', done_barras: null, done_flexoes: null, sleep: null, rhr: null }));
+        }
+        state.months[nextKey] = newDays;
+        persistState();
+        currentMonth = nextKey;
+        currentDayIndex = 0;
+        populateMonthSelect();
+        renderAll();
+        statusEl.textContent = `✓ ${formatMonthLabel(nextKey)} criado com ${newDays.length} dias!`;
+      } catch (err) {
+        state.months[nextKey] = generateFallbackMonth(summary, daysInMonth);
+        persistState();
+        currentMonth = nextKey;
+        currentDayIndex = 0;
+        populateMonthSelect();
+        renderAll();
+        statusEl.textContent = `API falhou (${err.message}). Fallback aplicado para ${formatMonthLabel(nextKey)}.`;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function exportCSV() {
+      const days = state.months[currentMonth];
+      const header = 'dia,meta_barras,meta_flexoes,feito_barras,feito_flexoes,foco\n';
+      const rows = days.map(d => `${d.dia},${d.meta_barras},${d.meta_flexoes},${d.done_barras ?? ''},${d.done_flexoes ?? ''},"${d.foco}"`).join('\n');
+      const blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ranimachine_${currentMonth}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function renderAll() {
+      document.getElementById('goalBarras').value = state.goals.barras;
+      document.getElementById('goalFlexoes').value = state.goals.flexoes;
+      renderDay();
+      renderCalendar();
+      updateApiKeyStatus();
+    }
+
+    populateMonthSelect();
+    renderAll();
+  </script>
+</body>
+</html>
