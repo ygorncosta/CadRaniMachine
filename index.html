@@ -17,6 +17,7 @@
       --accent: #00d285;
       --cyan: #21c4f3;
       --orange: #ff8c3a;
+      --purple: #9b7bff;
       --danger: #ff4d67;
     }
 
@@ -71,7 +72,7 @@
     .card {
       background: var(--surface);
       border-radius: 20px;
-      padding: 18px;
+      padding: 16px;
     }
 
     .date-bar {
@@ -99,86 +100,72 @@
 
     .hero-card {
       background: linear-gradient(180deg, #171a21 0%, #111317 100%);
-      border-radius: 24px;
-      padding: 20px 18px 18px;
+      border-radius: 22px;
+      padding: 18px 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      position: relative;
     }
     .hero-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-    .gauge-wrap {
-      position: relative;
-      width: 220px;
-      height: 128px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-    }
-    .gauge-wrap svg {
-      width: 220px;
-      height: 128px;
-      overflow: visible;
-    }
-    .gauge-value {
-      position: absolute;
-      bottom: 8px;
-      text-align: center;
-    }
-    .gauge-value .big {
-      font-size: 52px;
-      font-weight: 800;
-      line-height: 1;
-      letter-spacing: -2px;
-    }
-    .gauge-value .sub {
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 600;
-      margin-top: 2px;
-    }
-    .status-pill {
-      margin-top: 10px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
-      background: rgba(0, 210, 133, 0.14);
-      color: var(--accent);
+      color: var(--muted);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
-    .hero-stats {
+    .split-scores {
       width: 100%;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid #22262f;
-      text-align: center;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
-    .hero-stats .lbl { font-size: 11px; color: var(--muted); }
-    .hero-stats .val { font-size: 17px; font-weight: 800; margin-top: 2px; }
+    .score-box {
+      background: #0e1015;
+      border-radius: 16px;
+      padding: 14px 10px;
+      text-align: center;
+      border: 1px solid #1f232c;
+    }
+    .score-box .label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .score-box .pct { font-size: 32px; font-weight: 800; line-height: 1.1; margin: 6px 0 2px; }
+    .score-box .meta-txt { font-size: 11px; color: var(--muted); }
+    .score-box .grade-pill {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
 
     .btn-primary {
       width: 100%;
-      margin-top: 14px;
+      margin-top: 12px;
       border: none;
       border-radius: 14px;
-      padding: 13px;
+      padding: 12px;
       background: var(--accent);
       color: #04120c;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 800;
       cursor: pointer;
     }
-    .btn-primary:active, .step-btn:active, .timer-btn:active, .date-btn:active { transform: scale(0.96); }
+    .btn-sync {
+      border: none;
+      border-radius: 10px;
+      padding: 7px 12px;
+      background: rgba(155, 123, 255, 0.16);
+      color: var(--purple);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary:active, .step-btn:active, .timer-btn:active, .date-btn:active, .btn-sync:active { transform: scale(0.96); }
 
     .metric-card {
       background: var(--surface);
@@ -215,11 +202,7 @@
       transition: width 0.35s ease;
     }
 
-    .controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .controls { display: flex; align-items: center; gap: 8px; }
     .num-input {
       flex: 1;
       height: 44px;
@@ -234,161 +217,99 @@
     }
     .step-btn {
       height: 44px;
-      min-width: 46px;
-      padding: 0 12px;
+      min-width: 44px;
+      padding: 0 11px;
       border: none;
       border-radius: 12px;
       background: var(--surface-2);
       color: var(--text);
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 800;
       cursor: pointer;
     }
     .step-btn.cyan { background: rgba(33, 196, 243, 0.16); color: var(--cyan); }
     .step-btn.orange { background: rgba(255, 140, 58, 0.16); color: var(--orange); }
 
-    .grid-2 {
+    .health-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 8px;
     }
-    .mini-card {
-      background: var(--surface);
-      border-radius: 18px;
-      padding: 14px;
+    .h-tile {
+      background: #0e1015;
+      border: 1px solid #1f232c;
+      border-radius: 14px;
+      padding: 12px;
     }
-    .mini-card .title {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
-    }
-    .mini-card .big {
-      font-size: 26px;
-      font-weight: 800;
-      margin: 6px 0 8px;
-      font-variant-numeric: tabular-nums;
-    }
+    .h-tile .k { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .h-tile .v { font-size: 20px; font-weight: 800; margin-top: 4px; }
+    .h-tile .s { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .mini-card { background: var(--surface); border-radius: 18px; padding: 14px; }
+    .mini-card .title { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .mini-card .big { font-size: 26px; font-weight: 800; margin: 6px 0 8px; font-variant-numeric: tabular-nums; }
     .timer-row { display: flex; gap: 5px; }
     .timer-btn {
-      flex: 1;
-      border: none;
-      border-radius: 8px;
-      padding: 7px 0;
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
+      flex: 1; border: none; border-radius: 8px; padding: 7px 0;
+      background: var(--surface-2); color: var(--text); font-size: 11px; font-weight: 700; cursor: pointer;
     }
     .timer-btn.stop { background: rgba(255, 77, 103, 0.15); color: var(--danger); }
 
     .mini-input {
-      width: 100%;
-      height: 36px;
-      background: #0c0e12;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 700;
-      padding: 0 10px;
-      margin-top: 6px;
-      outline: none;
+      width: 100%; height: 38px; background: #0c0e12; border: 1px solid var(--border);
+      border-radius: 10px; color: var(--text); font-size: 13px; font-weight: 600; padding: 0 10px; margin-top: 6px; outline: none;
     }
 
-    .list-item {
-      width: 100%;
-      background: var(--surface);
-      border: none;
-      border-radius: 16px;
-      padding: 14px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      color: var(--text);
-      text-align: left;
+    .act-card {
+      background: #0e1015;
+      border: 1px solid #1f232c;
+      border-radius: 14px;
+      padding: 12px;
       margin-bottom: 8px;
-      cursor: pointer;
+    }
+    .act-top { display: flex; justify-content: space-between; align-items: center; }
+    .act-top strong { font-size: 13px; }
+    .act-top span { font-size: 11px; color: var(--muted); }
+    .act-stats { display: flex; gap: 12px; margin-top: 6px; font-size: 11px; color: var(--muted); flex-wrap: wrap; }
+    .act-stats b { color: var(--text); }
+
+    .list-item {
+      width: 100%; background: var(--surface); border: none; border-radius: 16px;
+      padding: 14px 16px; display: flex; justify-content: space-between; align-items: center;
+      color: var(--text); text-align: left; margin-bottom: 8px; cursor: pointer;
     }
     .list-item strong { font-size: 14px; }
     .list-item p { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .badge {
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      background: var(--surface-2);
-      color: var(--muted);
-    }
+    .badge { padding: 4px 9px; border-radius: 999px; font-size: 10px; font-weight: 700; background: var(--surface-2); color: var(--muted); }
     .badge.good { background: rgba(0, 210, 133, 0.16); color: var(--accent); }
     .badge.warn { background: rgba(255, 140, 58, 0.16); color: var(--orange); }
 
-    .bar-chart {
-      display: flex;
-      align-items: flex-end;
-      gap: 4px;
-      height: 120px;
-      padding-top: 12px;
-      overflow-x: auto;
-    }
-    .bar-col {
-      min-width: 14px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      height: 100%;
-      justify-content: flex-end;
-    }
-    .bar-pair {
-      display: flex;
-      align-items: flex-end;
-      gap: 2px;
-      height: 92px;
-    }
+    .bar-chart { display: flex; align-items: flex-end; gap: 4px; height: 120px; padding-top: 12px; overflow-x: auto; }
+    .bar-col { min-width: 14px; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
+    .bar-pair { display: flex; align-items: flex-end; gap: 2px; height: 92px; }
     .bar-meta { width: 4px; background: #2c313c; border-radius: 3px; }
     .bar-done { width: 5px; border-radius: 3px; }
     .bar-day { font-size: 9px; color: var(--muted); }
 
     nav {
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      background: rgba(12, 14, 18, 0.96);
-      backdrop-filter: blur(14px);
-      border-top: 1px solid #1b1e25;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      height: 66px;
-      z-index: 40;
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(12, 14, 18, 0.96); backdrop-filter: blur(14px);
+      border-top: 1px solid #1b1e25; display: grid; grid-template-columns: repeat(5, 1fr);
+      height: 66px; z-index: 40;
     }
     .nav-btn {
-      background: none;
-      border: none;
-      color: var(--muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
+      background: none; border: none; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 3px; font-size: 10px; font-weight: 600; cursor: pointer;
     }
-    .nav-btn svg { width: 22px; height: 22px; }
+    .nav-btn svg { width: 20px; height: 20px; }
     .nav-btn.active { color: var(--accent); }
 
     .text-btn {
-      border: none;
-      border-radius: 10px;
-      padding: 10px 14px;
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
+      border: none; border-radius: 10px; padding: 10px 14px;
+      background: var(--surface-2); color: var(--text); font-size: 12px; font-weight: 700; cursor: pointer;
     }
   </style>
 </head>
@@ -406,7 +327,6 @@
 
     <!-- ABA 1: HOJE -->
     <section id="tab-hoje" style="display:flex; flex-direction:column; gap:12px;">
-
       <div class="date-bar">
         <button class="date-btn" onclick="shiftDay(-1)">‹</button>
         <div class="date-center">
@@ -416,39 +336,29 @@
         <button class="date-btn" onclick="shiftDay(1)">›</button>
       </div>
 
+      <!-- SCORE SEPARADO: BARRAS E FLEXÕES -->
       <div class="hero-card">
-        <div class="hero-label">Score de Treino</div>
-        <div class="gauge-wrap">
-          <svg viewBox="0 0 220 120">
-            <path d="M 20 110 A 90 90 0 0 1 200 110" fill="none" stroke="#252933" stroke-width="14" stroke-linecap="round"/>
-            <path id="gaugeArc" d="M 20 110 A 90 90 0 0 1 200 110" fill="none" stroke="#00d285" stroke-width="14" stroke-linecap="round"
-                  stroke-dasharray="282.74" stroke-dashoffset="282.74" style="transition: stroke-dashoffset 0.45s ease, stroke 0.3s ease;"/>
-          </svg>
-          <div class="gauge-value">
-            <div id="dayPercent" class="big">0</div>
-            <div class="sub">% da meta</div>
+        <div class="hero-label">
+          <span>Desempenho Independente</span>
+          <span id="syncDot" style="color:var(--muted); font-size:10px;">Offline</span>
+        </div>
+        <div class="split-scores">
+          <div class="score-box">
+            <div class="label" style="color:var(--cyan);">Barras Fixas</div>
+            <div id="pctBarras" class="pct" style="color:var(--cyan);">0%</div>
+            <div id="ratioBarras" class="meta-txt">0 / 0 reps</div>
+            <div id="gradeBarras" class="grade-pill" style="background:#1f232b; color:#8b93a5;">Nota -</div>
+          </div>
+          <div class="score-box">
+            <div class="label" style="color:var(--orange);">Flexões</div>
+            <div id="pctFlexoes" class="pct" style="color:var(--orange);">0%</div>
+            <div id="ratioFlexoes" class="meta-txt">0 / 0 reps</div>
+            <div id="gradeFlexoes" class="grade-pill" style="background:#1f232b; color:#8b93a5;">Nota -</div>
           </div>
         </div>
-        <div id="dayBadge" class="status-pill">Aguardando treino</div>
-
-        <div class="hero-stats">
-          <div>
-            <div class="lbl">Nota</div>
-            <div id="dayGrade" class="val" style="color:var(--accent);">-</div>
-          </div>
-          <div>
-            <div class="lbl">Barras</div>
-            <div id="heroBarras" class="val" style="color:var(--cyan);">0/0</div>
-          </div>
-          <div>
-            <div class="lbl">Flexões</div>
-            <div id="heroFlexoes" class="val" style="color:var(--orange);">0/0</div>
-          </div>
-        </div>
-
-        <button class="btn-primary" onclick="hitMeta()">✓ Concluir Meta do Dia</button>
       </div>
 
+      <!-- BARRAS INDEPENDENTE -->
       <div class="metric-card">
         <div class="metric-head">
           <div class="metric-title"><span class="dot" style="background:var(--cyan);"></span>Barras Fixas</div>
@@ -461,10 +371,11 @@
           <button class="step-btn" onclick="stepInput('doneBarras', -1)">−</button>
           <input id="doneBarras" class="num-input" type="number" min="0" inputmode="numeric" onchange="saveDay()" placeholder="0" />
           <button class="step-btn cyan" onclick="stepInput('doneBarras', 1)">+1</button>
-          <button class="step-btn cyan" onclick="stepInput('doneBarras', 5)">+5</button>
+          <button class="step-btn cyan" onclick="hitMetaBarras()">Meta</button>
         </div>
       </div>
 
+      <!-- FLEXÕES INDEPENDENTE -->
       <div class="metric-card">
         <div class="metric-head">
           <div class="metric-title"><span class="dot" style="background:var(--orange);"></span>Flexões</div>
@@ -477,63 +388,96 @@
           <button class="step-btn" onclick="stepInput('doneFlexoes', -1)">−</button>
           <input id="doneFlexoes" class="num-input" type="number" min="0" inputmode="numeric" onchange="saveDay()" placeholder="0" />
           <button class="step-btn orange" onclick="stepInput('doneFlexoes', 5)">+5</button>
-          <button class="step-btn orange" onclick="stepInput('doneFlexoes', 10)">+10</button>
+          <button class="step-btn orange" onclick="hitMetaFlexoes()">Meta</button>
         </div>
       </div>
 
-      <div class="grid-2">
-        <div class="mini-card">
-          <div class="title">Descanso</div>
-          <div id="timerDisplay" class="big">00:00</div>
-          <div class="timer-row">
-            <button class="timer-btn" onclick="startRest(60)">60s</button>
-            <button class="timer-btn" onclick="startRest(90)">90s</button>
-            <button class="timer-btn stop" onclick="stopRest()">✕</button>
+      <!-- BIOMETRIA (INTERVALS.ICU / ZEPP) -->
+      <div class="card">
+        <div class="hero-label" style="margin-bottom:4px;">
+          <span>Biometria • Intervals.icu</span>
+          <button class="btn-sync" onclick="syncIntervals()">↻ Sincronizar</button>
+        </div>
+        <div class="health-grid">
+          <div class="h-tile">
+            <div class="k">Nota de Sono</div>
+            <div id="bioSleepScore" class="v" style="color:var(--purple);">—</div>
+            <div id="bioSleepHours" class="s">Duração: —</div>
+          </div>
+          <div class="h-tile">
+            <div class="k">VO2 Máx</div>
+            <div id="bioVo2" class="v" style="color:var(--accent);">—</div>
+            <div class="s">Capacidade aeróbica</div>
+          </div>
+          <div class="h-tile">
+            <div class="k">FC Repouso</div>
+            <div id="bioRhr" class="v" style="color:var(--danger);">—</div>
+            <div class="s">bpm acordado</div>
+          </div>
+          <div class="h-tile">
+            <div class="k">FC no Sono</div>
+            <div id="bioSleepHr" class="v" style="color:var(--cyan);">—</div>
+            <div class="s">bpm média sono</div>
           </div>
         </div>
-        <div class="mini-card">
-          <div class="title">Zepp • Sono / FC</div>
-          <input id="sleepHours" class="mini-input" type="number" step="0.5" placeholder="Sono (h)" onchange="saveDay()" />
-          <input id="rhr" class="mini-input" type="number" placeholder="FC Rep (bpm)" onchange="saveDay()" />
+      </div>
+
+      <!-- CRONÔMETRO -->
+      <div class="mini-card" style="display:flex; align-items:center; justify-content:space-between;">
+        <div>
+          <div class="title">Descanso</div>
+          <div id="timerDisplay" class="big" style="margin:2px 0 0;">00:00</div>
+        </div>
+        <div class="timer-row" style="width:150px;">
+          <button class="timer-btn" onclick="startRest(60)">60s</button>
+          <button class="timer-btn" onclick="startRest(90)">90s</button>
+          <button class="timer-btn stop" onclick="stopRest()">✕</button>
         </div>
       </div>
     </section>
 
-    <!-- ABA 2: EVOLUÇÃO -->
+    <!-- ABA 2: ATIVIDADES (INTERVALS.ICU) -->
+    <section id="tab-atividades" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+      <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <strong style="font-size:15px;">Atividades Físicas</strong>
+          <p id="actSyncStatus" style="font-size:11px; color:var(--muted); margin-top:2px;">Sincronize para listar seus treinos.</p>
+        </div>
+        <button class="btn-sync" onclick="syncIntervals()">↻ Atualizar</button>
+      </div>
+      <div id="activitiesList"></div>
+    </section>
+
+    <!-- ABA 3: EVOLUÇÃO SEPARADA -->
     <section id="tab-evolucao" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
       <div class="card">
-        <div class="hero-label">Resumo do Mês</div>
-        <div class="hero-stats" style="margin-top:8px; padding-top:8px; border-top:none;">
-          <div>
-            <div class="lbl">Nota Média</div>
-            <div id="monthAvgGrade" class="val" style="color:var(--accent);">-</div>
+        <div class="hero-label">Médias do Mês (Separadas)</div>
+        <div class="split-scores">
+          <div class="score-box">
+            <div class="label" style="color:var(--cyan);">Barras Fixas</div>
+            <div id="avgGradeBarras" class="pct" style="color:var(--cyan);">-</div>
+            <div id="avgPctBarras" class="meta-txt">0% • 0 dias</div>
           </div>
-          <div>
-            <div class="lbl">Média %</div>
-            <div id="monthAvgPct" class="val" style="color:var(--cyan);">0%</div>
-          </div>
-          <div>
-            <div class="lbl">Dias</div>
-            <div id="monthDaysDone" class="val">0</div>
+          <div class="score-box">
+            <div class="label" style="color:var(--orange);">Flexões</div>
+            <div id="avgGradeFlexoes" class="pct" style="color:var(--orange);">-</div>
+            <div id="avgPctFlexoes" class="meta-txt">0% • 0 dias</div>
           </div>
         </div>
-        <p id="progressionDiagnosis" style="font-size:12px; color:var(--muted); margin-top:12px; line-height:1.5; background:#0c0e12; padding:12px; border-radius:12px;">
-          Registre seus treinos para ver o diagnóstico do próximo mês.
-        </p>
       </div>
 
       <div class="card">
-        <div class="metric-title" style="margin-bottom:4px;"><span class="dot" style="background:var(--cyan);"></span>Barras Fixas</div>
+        <div class="metric-title" style="margin-bottom:4px;"><span class="dot" style="background:var(--cyan);"></span>Barras Fixas (Meta vs Feito)</div>
         <div id="chartBarras" class="bar-chart"></div>
       </div>
 
       <div class="card">
-        <div class="metric-title" style="margin-bottom:4px;"><span class="dot" style="background:var(--orange);"></span>Flexões</div>
+        <div class="metric-title" style="margin-bottom:4px;"><span class="dot" style="background:var(--orange);"></span>Flexões (Meta vs Feito)</div>
         <div id="chartFlexoes" class="bar-chart"></div>
       </div>
     </section>
 
-    <!-- ABA 3: MÊS -->
+    <!-- ABA 4: MÊS -->
     <section id="tab-calendario" class="hidden">
       <div class="card" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
         <div>
@@ -545,28 +489,27 @@
       <div id="calendarList"></div>
     </section>
 
-    <!-- ABA 4: AJUSTES -->
+    <!-- ABA 5: AJUSTES -->
     <section id="tab-ajustes" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
       <div class="card">
-        <strong style="font-size:15px;">Gemini API (Automação)</strong>
-        <p style="font-size:12px; color:var(--muted); margin-top:4px;">Sua chave fica salva apenas neste aparelho.</p>
-        <input id="apiKeyInput" class="mini-input" style="height:44px; margin-top:12px;" type="password" placeholder="Cole sua chave AIza..." />
-        <div style="display:flex; gap:8px; margin-top:10px;">
-          <button class="btn-primary" style="margin-top:0; flex:1;" onclick="saveApiKey()">Salvar Chave</button>
-          <button class="text-btn" onclick="toggleKeyVisibility()">Ver</button>
-        </div>
-        <p id="apiKeyStatus" style="font-size:11px; color:var(--muted); margin-top:8px;">Status: nenhuma chave salva.</p>
+        <strong style="font-size:15px;">Integração Intervals.icu (Zepp)</strong>
+        <p style="font-size:12px; color:var(--muted); margin-top:4px;">Pegue esses dados em intervals.icu → Settings → Developer Settings.</p>
+        <input id="icAthleteId" class="mini-input" type="text" placeholder="Athlete ID (ex: i123456)" />
+        <input id="icApiKey" class="mini-input" type="password" placeholder="API Key do Intervals.icu" />
+        <button class="btn-primary" onclick="saveIntervalsConfig()">Salvar e Sincronizar Agora</button>
+        <p id="icStatus" style="font-size:11px; color:var(--muted); margin-top:8px;">Status: não configurado.</p>
       </div>
 
       <div class="card">
-        <strong style="font-size:15px;">Gerar Próximo Mês</strong>
-        <p style="font-size:12px; color:var(--muted); margin-top:4px;">Gera o próximo calendário automaticamente baseado nas suas notas deste mês.</p>
-        <button id="generateNextBtn" class="btn-primary" onclick="generateNextMonth()">Gerar Próximo Mês com IA</button>
+        <strong style="font-size:15px;">Gemini API (Próximo Mês)</strong>
+        <input id="apiKeyInput" class="mini-input" type="password" placeholder="Chave AIza... (opcional)" />
+        <button class="text-btn" style="width:100%; margin-top:8px;" onclick="saveApiKey()">Salvar Chave Gemini</button>
+        <button id="generateNextBtn" class="btn-primary" onclick="generateNextMonth()">Gerar Próximo Mês</button>
         <div id="generateStatus" class="hidden" style="font-size:12px; color:var(--text); margin-top:10px; padding:10px; background:#0c0e12; border-radius:10px;"></div>
       </div>
 
       <div class="card">
-        <strong style="font-size:15px;">Metas Finais (12 meses)</strong>
+        <strong style="font-size:15px;">Metas Anuais (Independentes)</strong>
         <div class="grid-2" style="margin-top:8px;">
           <div>
             <small style="font-size:11px; color:var(--muted);">Barras Fixas</small>
@@ -587,6 +530,10 @@
       <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
       <span>Hoje</span>
     </button>
+    <button class="nav-btn" id="nav-atividades" onclick="switchTab('atividades')">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12h4l3-9 4 18 3-9h4"/></svg>
+      <span>Treinos</span>
+    </button>
     <button class="nav-btn" id="nav-evolucao" onclick="switchTab('evolucao')">
       <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 16V9m5 7V5m5 11v-4"/></svg>
       <span>Evolução</span>
@@ -602,17 +549,20 @@
   </nav>
 
   <script>
-    const STORAGE_KEY = 'ranimachine_v2_data';
+    const STORAGE_KEY = 'ranimachine_v3_data';
     const API_KEY_STORAGE = 'ranimachine_gemini_api_key';
+    const IC_ATHLETE_KEY = 'ranimachine_ic_athlete';
+    const IC_API_KEY = 'ranimachine_ic_apikey';
 
     const DEFAULT_STATE = {
       goals: { barras: 20, flexoes: 70 },
+      wellness: {},
+      activities: [],
       months: {
         '2026-12': [
-          { dia: 28, meta_barras: 3, meta_flexoes: 15, foco: 'Adaptação e técnica', done_barras: null, done_flexoes: null, sleep: null, rhr: null },
-          { dia: 29, meta_barras: 3, meta_flexoes: 16, foco: 'Consistência de base', done_barras: null, done_flexoes: null, sleep: null, rhr: null },
-          { dia: 30, meta_barras: 4, meta_flexoes: 17, foco: 'Volume controlado', done_barras: null, done_flexoes: null, sleep: null, rhr: null },
-          { dia: 31, meta_barras: 4, meta_flexoes: 18, foco: 'Fechamento de adaptação', done_barras: null, done_flexoes: null, sleep: null, rhr: null }
+          { dia: 29, meta_barras: 3, meta_flexoes: 16, foco: 'Consistência de base', done_barras: null, done_flexoes: null },
+          { dia: 30, meta_barras: 4, meta_flexoes: 17, foco: 'Volume controlado', done_barras: null, done_flexoes: null },
+          { dia: 31, meta_barras: 4, meta_flexoes: 18, foco: 'Fechamento de adaptação', done_barras: null, done_flexoes: null }
         ],
         '2027-01': Array.from({ length: 31 }, (_, i) => {
           const d = i + 1;
@@ -622,7 +572,7 @@
           else if (d >= 15 && d <= 21) { b = d % 2 === 0 ? 6 : 5; f = 22; foco = 'Consolidação'; }
           else if (d >= 22) { b = 6; f = d >= 28 ? 25 : 24; foco = 'Pico de Janeiro'; }
           if (isLight) { b = Math.max(2, b - 2); f = Math.max(10, Math.round(f * 0.6)); foco = 'Recuperação ativa'; }
-          return { dia: d, meta_barras: b, meta_flexoes: f, foco, done_barras: null, done_flexoes: null, sleep: null, rhr: null };
+          return { dia: d, meta_barras: b, meta_flexoes: f, foco, done_barras: null, done_flexoes: null };
         })
       }
     };
@@ -636,7 +586,11 @@
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(DEFAULT_STATE));
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        if (!parsed.wellness) parsed.wellness = {};
+        if (!parsed.activities) parsed.activities = [];
+        return parsed;
       } catch {
         return JSON.parse(JSON.stringify(DEFAULT_STATE));
       }
@@ -644,19 +598,23 @@
 
     function persistState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
 
-    function calcScore(day) {
-      if (day.done_barras === null && day.done_flexoes === null) return { pct: 0, pb: 0, pf: 0, grade: null };
-      const db = day.done_barras || 0;
-      const df = day.done_flexoes || 0;
-      const pb = day.meta_barras > 0 ? Math.round((db / day.meta_barras) * 100) : 100;
-      const pf = day.meta_flexoes > 0 ? Math.round((df / day.meta_flexoes) * 100) : 100;
-      const pct = Math.round((pb + pf) / 2);
-      let grade = 1;
-      if (pct >= 100) grade = 5;
-      else if (pct >= 85) grade = 4;
-      else if (pct >= 70) grade = 3;
-      else if (pct >= 50) grade = 2;
-      return { pct, pb, pf, grade };
+    function gradeFromPct(pct) {
+      if (pct >= 100) return 5;
+      if (pct >= 85) return 4;
+      if (pct >= 70) return 3;
+      if (pct >= 50) return 2;
+      return 1;
+    }
+
+    function calcExerciseScore(done, meta) {
+      if (done === null || done === undefined) return { pct: 0, grade: null };
+      const pct = meta > 0 ? Math.round((done / meta) * 100) : 100;
+      return { pct, grade: gradeFromPct(pct) };
+    }
+
+    function getCurrentDateIso() {
+      const day = state.months[currentMonth][currentDayIndex];
+      return `${currentMonth}-${String(day.dia).padStart(2, '0')}`;
     }
 
     function formatMonthLabel(key) {
@@ -685,10 +643,12 @@
       saveDay();
     }
 
-    function hitMeta() {
-      const day = state.months[currentMonth][currentDayIndex];
-      document.getElementById('doneBarras').value = day.meta_barras;
-      document.getElementById('doneFlexoes').value = day.meta_flexoes;
+    function hitMetaBarras() {
+      document.getElementById('doneBarras').value = state.months[currentMonth][currentDayIndex].meta_barras;
+      saveDay();
+    }
+    function hitMetaFlexoes() {
+      document.getElementById('doneFlexoes').value = state.months[currentMonth][currentDayIndex].meta_flexoes;
       saveDay();
     }
 
@@ -696,17 +656,31 @@
       const day = state.months[currentMonth][currentDayIndex];
       const bVal = document.getElementById('doneBarras').value;
       const fVal = document.getElementById('doneFlexoes').value;
-      const sVal = document.getElementById('sleepHours').value;
-      const rVal = document.getElementById('rhr').value;
-
       day.done_barras = bVal === '' ? null : parseInt(bVal, 10);
       day.done_flexoes = fVal === '' ? null : parseInt(fVal, 10);
-      day.sleep = sVal === '' ? null : parseFloat(sVal);
-      day.rhr = rVal === '' ? null : parseInt(rVal, 10);
-
       persistState();
       renderDay();
       renderCalendar();
+    }
+
+    function applyGradePill(el, grade) {
+      if (grade === null) {
+        el.textContent = 'Nota -';
+        el.style.background = '#1f232b';
+        el.style.color = '#8b93a5';
+      } else if (grade >= 5) {
+        el.textContent = `Nota ${grade} • Meta`;
+        el.style.background = 'rgba(0,210,133,0.16)';
+        el.style.color = '#00d285';
+      } else if (grade >= 3) {
+        el.textContent = `Nota ${grade} • Bom`;
+        el.style.background = 'rgba(33,196,243,0.16)';
+        el.style.color = '#21c4f3';
+      } else {
+        el.textContent = `Nota ${grade} • Baixa`;
+        el.style.background = 'rgba(255,140,58,0.16)';
+        el.style.color = '#ff8c3a';
+      }
     }
 
     function renderDay() {
@@ -719,43 +693,131 @@
 
       document.getElementById('doneBarras').value = day.done_barras ?? '';
       document.getElementById('doneFlexoes').value = day.done_flexoes ?? '';
-      document.getElementById('sleepHours').value = day.sleep ?? '';
-      document.getElementById('rhr').value = day.rhr ?? '';
 
-      const { pct, pb, pf, grade } = calcScore(day);
-      document.getElementById('dayPercent').textContent = pct;
-      document.getElementById('dayGrade').textContent = grade === null ? '-' : grade;
-      document.getElementById('heroBarras').textContent = `${day.done_barras ?? 0}/${day.meta_barras}`;
-      document.getElementById('heroFlexoes').textContent = `${day.done_flexoes ?? 0}/${day.meta_flexoes}`;
-      document.getElementById('barBarras').style.width = `${Math.min(100, pb)}%`;
-      document.getElementById('barFlexoes').style.width = `${Math.min(100, pf)}%`;
+      const sb = calcExerciseScore(day.done_barras, day.meta_barras);
+      const sf = calcExerciseScore(day.done_flexoes, day.meta_flexoes);
 
-      const arc = document.getElementById('gaugeArc');
-      const total = 282.74;
-      arc.style.strokeDashoffset = total - (Math.min(100, pct) / 100) * total;
+      document.getElementById('pctBarras').textContent = `${sb.pct}%`;
+      document.getElementById('ratioBarras').textContent = `${day.done_barras ?? 0} / ${day.meta_barras} reps`;
+      document.getElementById('barBarras').style.width = `${Math.min(100, sb.pct)}%`;
+      applyGradePill(document.getElementById('gradeBarras'), sb.grade);
 
-      const badge = document.getElementById('dayBadge');
-      if (grade === null) {
-        arc.style.stroke = '#00d285';
-        badge.textContent = 'Aguardando treino';
-        badge.style.background = '#1f232b';
-        badge.style.color = '#8b93a5';
-      } else if (grade >= 5) {
-        arc.style.stroke = '#00d285';
-        badge.textContent = 'Ótimo • Meta batida';
-        badge.style.background = 'rgba(0,210,133,0.16)';
-        badge.style.color = '#00d285';
-      } else if (grade >= 3) {
-        arc.style.stroke = '#21c4f3';
-        badge.textContent = 'Bom progresso';
-        badge.style.background = 'rgba(33,196,243,0.16)';
-        badge.style.color = '#21c4f3';
-      } else {
-        arc.style.stroke = '#ff8c3a';
-        badge.textContent = 'Atenção • Abaixo da meta';
-        badge.style.background = 'rgba(255,140,58,0.16)';
-        badge.style.color = '#ff8c3a';
+      document.getElementById('pctFlexoes').textContent = `${sf.pct}%`;
+      document.getElementById('ratioFlexoes').textContent = `${day.done_flexoes ?? 0} / ${day.meta_flexoes} reps`;
+      document.getElementById('barFlexoes').style.width = `${Math.min(100, sf.pct)}%`;
+      applyGradePill(document.getElementById('gradeFlexoes'), sf.grade);
+
+      const dateIso = getCurrentDateIso();
+      const w = state.wellness[dateIso] || {};
+      document.getElementById('bioSleepScore').textContent = w.sleepScore ?? '—';
+      document.getElementById('bioSleepHours').textContent = w.sleepSecs ? `Duração: ${(w.sleepSecs / 3600).toFixed(1)}h` : 'Duração: —';
+      document.getElementById('bioVo2').textContent = w.vo2max ?? '—';
+      document.getElementById('bioRhr').textContent = w.restingHR ? `${w.restingHR}` : '—';
+      document.getElementById('bioSleepHr').textContent = w.sleepHR ? `${w.sleepHR}` : '—';
+    }
+
+    async function syncIntervals() {
+      const athleteId = localStorage.getItem(IC_ATHLETE_KEY);
+      const apiKey = localStorage.getItem(IC_API_KEY);
+      const dot = document.getElementById('syncDot');
+      const status = document.getElementById('icStatus');
+      const actStatus = document.getElementById('actSyncStatus');
+
+      if (!athleteId || !apiKey) {
+        dot.textContent = 'Configurar API';
+        status.textContent = 'Informe Athlete ID e API Key em Ajustes.';
+        actStatus.textContent = 'Configure o Intervals.icu na aba Ajustes.';
+        return;
       }
+
+      dot.textContent = 'Sincronizando...';
+      dot.style.color = '#9b7bff';
+      const auth = 'Basic ' + btoa('API_KEY:' + apiKey);
+
+      const today = new Date();
+      const oldestDate = new Date(today);
+      oldestDate.setDate(today.getDate() - 30);
+      const oldest = oldestDate.toISOString().slice(0, 10);
+      const newest = today.toISOString().slice(0, 10);
+
+      try {
+        const wResp = await fetch(`https://intervals.icu/api/v1/athlete/${athleteId}/wellness?oldest=${oldest}&newest=${newest}`, {
+          headers: { 'Authorization': auth }
+        });
+        if (!wResp.ok) throw new Error(`Wellness HTTP ${wResp.status}`);
+        const wellnessList = await wResp.json();
+        wellnessList.forEach(item => {
+          if (item.id) {
+            state.wellness[item.id] = {
+              sleepScore: item.sleepScore ?? null,
+              sleepSecs: item.sleepSecs ?? null,
+              restingHR: item.restingHR ?? null,
+              vo2max: item.vo2max ?? null,
+              sleepHR: item.sleepAvgHR ?? item.minHR ?? null
+            };
+          }
+        });
+
+        const aResp = await fetch(`https://intervals.icu/api/v1/athlete/${athleteId}/activities?oldest=${oldest}&newest=${newest}`, {
+          headers: { 'Authorization': auth }
+        });
+        if (!aResp.ok) throw new Error(`Activities HTTP ${aResp.status}`);
+        const actList = await aResp.json();
+        state.activities = actList.sort((a, b) => (b.start_date_local || '').localeCompare(a.start_date_local || ''));
+
+        persistState();
+        renderDay();
+        renderActivities();
+
+        dot.textContent = 'Sincronizado ✓';
+        dot.style.color = '#00d285';
+        status.textContent = `✓ Conectado! ${state.activities.length} treinos carregados.`;
+        status.style.color = '#00d285';
+        actStatus.textContent = `Últimos 30 dias (${state.activities.length} atividades)`;
+      } catch (err) {
+        dot.textContent = 'Erro na sync';
+        dot.style.color = '#ff4d67';
+        status.textContent = `Erro ao sincronizar: ${err.message}`;
+        status.style.color = '#ff4d67';
+        actStatus.textContent = `Falha: ${err.message}`;
+      }
+    }
+
+    function renderActivities() {
+      const container = document.getElementById('activitiesList');
+      if (!state.activities.length) {
+        container.innerHTML = '<div class="card" style="text-align:center; color:var(--muted); font-size:12px;">Nenhuma atividade carregada ainda.</div>';
+        return;
+      }
+      container.innerHTML = state.activities.map(a => {
+        const dateStr = (a.start_date_local || '').slice(0, 10).split('-').reverse().join('/');
+        const mins = a.moving_time ? Math.round(a.moving_time / 60) : 0;
+        const km = a.distance ? (a.distance / 1000).toFixed(2) + ' km' : null;
+        return `
+          <div class="act-card">
+            <div class="act-top">
+              <strong>${a.name || a.type || 'Atividade'}</strong>
+              <span>${dateStr}</span>
+            </div>
+            <div class="act-stats">
+              <span>Tipo: <b>${a.type || '—'}</b></span>
+              <span>Tempo: <b>${mins} min</b></span>
+              ${km ? `<span>Distância: <b>${km}</b></span>` : ''}
+              <span>FC Méd: <b>${a.average_heartrate ? Math.round(a.average_heartrate) + ' bpm' : '—'}</b></span>
+              <span>FC Máx: <b>${a.max_heartrate ? Math.round(a.max_heartrate) + ' bpm' : '—'}</b></span>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function saveIntervalsConfig() {
+      const id = document.getElementById('icAthleteId').value.trim();
+      const key = document.getElementById('icApiKey').value.trim();
+      if (id) localStorage.setItem(IC_ATHLETE_KEY, id);
+      else localStorage.removeItem(IC_ATHLETE_KEY);
+      if (key) localStorage.setItem(IC_API_KEY, key);
+      else localStorage.removeItem(IC_API_KEY);
+      syncIntervals();
     }
 
     function updateTimerUI() {
@@ -785,24 +847,6 @@
       updateTimerUI();
     }
 
-    function getMonthSummary(monthKey) {
-      const days = state.months[monthKey] || [];
-      let doneDays = 0, sumGrade = 0, sumPct = 0;
-      days.forEach(d => {
-        const { pct, grade } = calcScore(d);
-        if (grade !== null) { doneDays++; sumGrade += grade; sumPct += pct; }
-      });
-      return {
-        mes: monthKey,
-        dias_totais: days.length,
-        dias_registrados: doneDays,
-        media_nota: doneDays ? Number((sumGrade / doneDays).toFixed(2)) : 0,
-        media_percentual: doneDays ? Math.round(sumPct / doneDays) : 0,
-        ultimo_meta_barras: days.length ? days[days.length - 1].meta_barras : 4,
-        ultimo_meta_flexoes: days.length ? days[days.length - 1].meta_flexoes : 18
-      };
-    }
-
     function renderBarChart(containerId, days, metaKey, doneKey, color) {
       const el = document.getElementById(containerId);
       const maxVal = Math.max(1, ...days.map(d => Math.max(d[metaKey] || 0, d[doneKey] || 0)));
@@ -821,18 +865,21 @@
     }
 
     function renderStats() {
-      const s = getMonthSummary(currentMonth);
-      document.getElementById('monthAvgGrade').textContent = s.dias_registrados ? s.media_nota.toFixed(1) : '-';
-      document.getElementById('monthAvgPct').textContent = `${s.media_percentual}%`;
-      document.getElementById('monthDaysDone').textContent = `${s.dias_registrados}/${s.dias_totais}`;
+      const days = state.months[currentMonth] || [];
+      let bCount = 0, bSumG = 0, bSumP = 0;
+      let fCount = 0, fSumG = 0, fSumP = 0;
+      days.forEach(d => {
+        const sb = calcExerciseScore(d.done_barras, d.meta_barras);
+        if (sb.grade !== null) { bCount++; bSumG += sb.grade; bSumP += sb.pct; }
+        const sf = calcExerciseScore(d.done_flexoes, d.meta_flexoes);
+        if (sf.grade !== null) { fCount++; fSumG += sf.grade; fSumP += sf.pct; }
+      });
 
-      const diag = document.getElementById('progressionDiagnosis');
-      if (!s.dias_registrados) diag.textContent = 'Registre seus treinos para ver o diagnóstico do próximo mês.';
-      else if (s.media_nota >= 4.5) diag.innerHTML = 'Excelente consistência! Média ≥ 4,5: no próximo mês o plano sobe o degrau completo.';
-      else if (s.media_nota >= 3.5) diag.innerHTML = 'Bom ritmo! Média entre 3,5 e 4,4: progressão moderada recomendada.';
-      else diag.innerHTML = 'Fase de consolidação: média abaixo de 3,5. Manter/ajustar volume antes de subir.';
+      document.getElementById('avgGradeBarras').textContent = bCount ? (bSumG / bCount).toFixed(1) : '-';
+      document.getElementById('avgPctBarras').textContent = `${bCount ? Math.round(bSumP / bCount) : 0}% • ${bCount} dias`;
+      document.getElementById('avgGradeFlexoes').textContent = fCount ? (fSumG / fCount).toFixed(1) : '-';
+      document.getElementById('avgPctFlexoes').textContent = `${fCount ? Math.round(fSumP / fCount) : 0}% • ${fCount} dias`;
 
-      const days = state.months[currentMonth];
       renderBarChart('chartBarras', days, 'meta_barras', 'done_barras', '#21c4f3');
       renderBarChart('chartFlexoes', days, 'meta_flexoes', 'done_flexoes', '#ff8c3a');
     }
@@ -840,16 +887,17 @@
     function renderCalendar() {
       const days = state.months[currentMonth];
       document.getElementById('calendarList').innerHTML = days.map((d, idx) => {
-        const { pct, grade } = calcScore(d);
-        const cls = grade === null ? 'badge' : (grade >= 4 ? 'badge good' : 'badge warn');
-        const txt = grade === null ? 'Pendente' : `${grade}/5 • ${pct}%`;
+        const sb = calcExerciseScore(d.done_barras, d.meta_barras);
+        const sf = calcExerciseScore(d.done_flexoes, d.meta_flexoes);
+        const bBadge = sb.grade === null ? '<span class="badge">B: -</span>' : `<span class="badge ${sb.grade >= 4 ? 'good' : 'warn'}">B: ${sb.grade}/5</span>`;
+        const fBadge = sf.grade === null ? '<span class="badge">F: -</span>' : `<span class="badge ${sf.grade >= 4 ? 'good' : 'warn'}">F: ${sf.grade}/5</span>`;
         return `
           <button class="list-item" onclick="openDay(${idx})">
             <div>
               <strong>Dia ${String(d.dia).padStart(2, '0')} • ${d.foco}</strong>
               <p>${d.meta_barras} barras • ${d.meta_flexoes} flexões</p>
             </div>
-            <span class="${cls}">${txt}</span>
+            <div style="display:flex; gap:4px;">${bBadge}${fBadge}</div>
           </button>`;
       }).join('');
     }
@@ -857,36 +905,18 @@
     function openDay(idx) { currentDayIndex = idx; switchTab('hoje'); renderDay(); }
 
     function switchTab(tab) {
-      ['hoje', 'evolucao', 'calendario', 'ajustes'].forEach(t => {
+      ['hoje', 'atividades', 'evolucao', 'calendario', 'ajustes'].forEach(t => {
         document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
         document.getElementById(`nav-${t}`).classList.toggle('active', t === tab);
       });
       if (tab === 'evolucao') renderStats();
+      if (tab === 'atividades') renderActivities();
     }
 
     function saveApiKey() {
       const key = document.getElementById('apiKeyInput').value.trim();
-      if (!key) localStorage.removeItem(API_KEY_STORAGE);
-      else localStorage.setItem(API_KEY_STORAGE, key);
-      updateApiKeyStatus();
-    }
-
-    function toggleKeyVisibility() {
-      const el = document.getElementById('apiKeyInput');
-      el.type = el.type === 'password' ? 'text' : 'password';
-    }
-
-    function updateApiKeyStatus() {
-      const key = localStorage.getItem(API_KEY_STORAGE);
-      const status = document.getElementById('apiKeyStatus');
-      if (key) {
-        document.getElementById('apiKeyInput').value = key;
-        status.textContent = `Status: chave salva (${key.slice(0, 6)}...${key.slice(-4)}).`;
-        status.style.color = '#00d285';
-      } else {
-        status.textContent = 'Status: nenhuma chave salva.';
-        status.style.color = '#8b93a5';
-      }
+      if (key) localStorage.setItem(API_KEY_STORAGE, key);
+      else localStorage.removeItem(API_KEY_STORAGE);
     }
 
     function saveGoals() {
@@ -902,12 +932,23 @@
       return { key: `${nextY}-${String(nextM).padStart(2, '0')}`, daysInMonth: new Date(nextY, nextM, 0).getDate() };
     }
 
-    function generateFallbackMonth(summary, daysInMonth) {
-      let stepB = 1, stepF = 3;
-      if (summary.dias_registrados > 0 && summary.media_nota < 3.5) { stepB = 0; stepF = 0; }
-      else if (summary.dias_registrados > 0 && summary.media_nota < 4.5) { stepB = 0; stepF = 2; }
-      const baseB = Math.min(state.goals.barras, summary.ultimo_meta_barras + stepB);
-      const baseF = Math.min(state.goals.flexoes, summary.ultimo_meta_flexoes + stepF);
+    function generateFallbackMonth(days, daysInMonth) {
+      let bC = 0, bG = 0, fC = 0, fG = 0;
+      days.forEach(d => {
+        const sb = calcExerciseScore(d.done_barras, d.meta_barras);
+        if (sb.grade !== null) { bC++; bG += sb.grade; }
+        const sf = calcExerciseScore(d.done_flexoes, d.meta_flexoes);
+        if (sf.grade !== null) { fC++; fG += sf.grade; }
+      });
+      const avgB = bC ? bG / bC : 4;
+      const avgF = fC ? fG / fC : 4;
+      const stepB = avgB >= 4.5 ? 1 : 0;
+      const stepF = avgF >= 4.5 ? 3 : (avgF >= 3.5 ? 2 : 0);
+      const lastB = days.length ? days[days.length - 1].meta_barras : 4;
+      const lastF = days.length ? days[days.length - 1].meta_flexoes : 18;
+      const baseB = Math.min(state.goals.barras, lastB + stepB);
+      const baseF = Math.min(state.goals.flexoes, lastF + stepF);
+
       return Array.from({ length: daysInMonth }, (_, i) => {
         const d = i + 1;
         const isLight = d % 7 === 0 || d % 7 === 4;
@@ -916,78 +957,28 @@
           meta_barras: isLight ? Math.max(2, baseB - 2) : baseB,
           meta_flexoes: isLight ? Math.max(10, Math.round(baseF * 0.6)) : baseF,
           foco: isLight ? 'Recuperação ativa' : 'Progressão mensal',
-          done_barras: null, done_flexoes: null, sleep: null, rhr: null
+          done_barras: null, done_flexoes: null
         };
       });
     }
 
-    async function generateNextMonth() {
+    function generateNextMonth() {
       const statusEl = document.getElementById('generateStatus');
-      const btn = document.getElementById('generateNextBtn');
       statusEl.classList.remove('hidden');
-      btn.disabled = true;
-
-      const apiKey = localStorage.getItem(API_KEY_STORAGE);
-      const summary = getMonthSummary(currentMonth);
       const { key: nextKey, daysInMonth } = getNextMonthInfo(currentMonth);
-
-      try {
-        let newDays;
-        if (!apiKey) {
-          statusEl.textContent = 'Sem chave salva. Aplicando progressão automática...';
-          newDays = generateFallbackMonth(summary, daysInMonth);
-        } else {
-          statusEl.textContent = `Consultando Gemini API para gerar ${formatMonthLabel(nextKey)}...`;
-          const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent';
-          const payload = {
-            systemInstruction: { parts: [{ text: `Você é um treinador físico. Gere metas diárias graduais de barras fixas e flexões rumo a ${state.goals.barras} barras e ${state.goals.flexoes} flexões em 12 meses.` }] },
-            contents: [{ role: 'user', parts: [{ text: `Gere ${daysInMonth} dias para ${nextKey}. Resumo anterior: ${JSON.stringify(summary)}` }] }],
-            generationConfig: {
-              responseMimeType: 'application/json',
-              responseSchema: {
-                type: 'ARRAY',
-                items: {
-                  type: 'OBJECT',
-                  properties: { dia: { type: 'INTEGER' }, meta_barras: { type: 'INTEGER' }, meta_flexoes: { type: 'INTEGER' }, foco: { type: 'STRING' } },
-                  required: ['dia', 'meta_barras', 'meta_flexoes', 'foco']
-                }
-              }
-            }
-          };
-          const resp = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-            body: JSON.stringify(payload)
-          });
-          if (!resp.ok) throw new Error(`Erro HTTP ${resp.status}`);
-          const data = await resp.json();
-          const parsed = JSON.parse(data.candidates?.[0]?.content?.parts?.[0]?.text || '[]');
-          newDays = parsed.map(x => ({ dia: x.dia, meta_barras: x.meta_barras, meta_flexoes: x.meta_flexoes, foco: x.foco || 'Treino diário', done_barras: null, done_flexoes: null, sleep: null, rhr: null }));
-        }
-        state.months[nextKey] = newDays;
-        persistState();
-        currentMonth = nextKey;
-        currentDayIndex = 0;
-        populateMonthSelect();
-        renderAll();
-        statusEl.textContent = `✓ ${formatMonthLabel(nextKey)} criado com ${newDays.length} dias!`;
-      } catch (err) {
-        state.months[nextKey] = generateFallbackMonth(summary, daysInMonth);
-        persistState();
-        currentMonth = nextKey;
-        currentDayIndex = 0;
-        populateMonthSelect();
-        renderAll();
-        statusEl.textContent = `API falhou (${err.message}). Fallback aplicado para ${formatMonthLabel(nextKey)}.`;
-      } finally {
-        btn.disabled = false;
-      }
+      state.months[nextKey] = generateFallbackMonth(state.months[currentMonth], daysInMonth);
+      persistState();
+      currentMonth = nextKey;
+      currentDayIndex = 0;
+      populateMonthSelect();
+      renderAll();
+      statusEl.textContent = `✓ ${formatMonthLabel(nextKey)} gerado com progressões independentes para barras e flexões!`;
     }
 
     function exportCSV() {
       const days = state.months[currentMonth];
-      const header = 'dia,meta_barras,meta_flexoes,feito_barras,feito_flexoes,foco\n';
-      const rows = days.map(d => `${d.dia},${d.meta_barras},${d.meta_flexoes},${d.done_barras ?? ''},${d.done_flexoes ?? ''},"${d.foco}"`).join('\n');
+      const header = 'dia,meta_barras,feito_barras,meta_flexoes,feito_flexoes,foco\n';
+      const rows = days.map(d => `${d.dia},${d.meta_barras},${d.done_barras ?? ''},${d.meta_flexoes},${d.done_flexoes ?? ''},"${d.foco}"`).join('\n');
       const blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -1000,13 +991,23 @@
     function renderAll() {
       document.getElementById('goalBarras').value = state.goals.barras;
       document.getElementById('goalFlexoes').value = state.goals.flexoes;
+      const savedId = localStorage.getItem(IC_ATHLETE_KEY);
+      const savedKey = localStorage.getItem(IC_API_KEY);
+      if (savedId) document.getElementById('icAthleteId').value = savedId;
+      if (savedKey) document.getElementById('icApiKey').value = savedKey;
+      const gKey = localStorage.getItem(API_KEY_STORAGE);
+      if (gKey) document.getElementById('apiKeyInput').value = gKey;
+
       renderDay();
       renderCalendar();
-      updateApiKeyStatus();
+      renderActivities();
     }
 
     populateMonthSelect();
     renderAll();
+    if (localStorage.getItem(IC_ATHLETE_KEY) && localStorage.getItem(IC_API_KEY)) {
+      syncIntervals();
+    }
   </script>
 </body>
 </html>
