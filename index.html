@@ -37,22 +37,22 @@
       z-index: 30;
       background: rgba(0, 0, 0, 0.92);
       backdrop-filter: blur(12px);
-      padding: 14px 16px;
+      padding: 12px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       border-bottom: 1px solid #16181d;
     }
-    .brand { display: flex; flex-direction: column; }
-    .brand h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.4px; }
-    .brand span { font-size: 11px; color: var(--muted); font-weight: 500; margin-top: 1px; }
+    .brand { display: flex; flex-direction: row; align-items: center; gap: 10px; }
+    .brand h1 { font-size: 26px; font-style: italic; font-weight: 900; letter-spacing: -0.8px; line-height: 1; }
+    .brand span { font-size: 10px; color: var(--muted); font-weight: 600; margin-top: 2px; display: block; letter-spacing: 0.2px; }
 
     .month-select {
       background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 8px 12px;
+      padding: 8px 10px;
       font-size: 12px;
       font-weight: 700;
       outline: none;
@@ -165,7 +165,7 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .btn-primary:active, .step-btn:active, .timer-btn:active, .date-btn:active, .btn-sync:active { transform: scale(0.96); }
+    .btn-primary:active, .step-btn:active, .timer-btn:active, .date-btn:active, .btn-sync:active, .seg-btn:active { transform: scale(0.96); }
 
     .metric-card {
       background: var(--surface);
@@ -247,6 +247,7 @@
     .h-tile .s { font-size: 10px; color: var(--muted); margin-top: 2px; }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .mini-card { background: var(--surface); border-radius: 18px; padding: 14px; }
     .mini-card .title { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
     .mini-card .big { font-size: 26px; font-weight: 800; margin: 6px 0 8px; font-variant-numeric: tabular-nums; }
@@ -261,6 +262,40 @@
       width: 100%; height: 38px; background: #0c0e12; border: 1px solid var(--border);
       border-radius: 10px; color: var(--text); font-size: 13px; font-weight: 600; padding: 0 10px; margin-top: 6px; outline: none;
     }
+
+    .seg-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #0e1015;
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid #1f232c;
+    }
+    .seg-btn {
+      border: none;
+      border-radius: 9px;
+      padding: 8px 6px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: var(--surface-2);
+      color: var(--accent);
+    }
+
+    .tot-box {
+      background: #0e1015;
+      border: 1px solid #1f232c;
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .tot-box .k { font-size: 10px; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+    .tot-box .v { font-size: 18px; font-weight: 800; margin-top: 3px; }
 
     .act-card {
       background: #0e1015;
@@ -286,12 +321,18 @@
     .badge.good { background: rgba(0, 210, 133, 0.16); color: var(--accent); }
     .badge.warn { background: rgba(255, 140, 58, 0.16); color: var(--orange); }
 
-    .bar-chart { display: flex; align-items: flex-end; gap: 4px; height: 120px; padding-top: 12px; overflow-x: auto; }
-    .bar-col { min-width: 14px; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
-    .bar-pair { display: flex; align-items: flex-end; gap: 2px; height: 92px; }
-    .bar-meta { width: 4px; background: #2c313c; border-radius: 3px; }
-    .bar-done { width: 5px; border-radius: 3px; }
-    .bar-day { font-size: 9px; color: var(--muted); }
+    .bar-chart { display: flex; align-items: flex-end; gap: 6px; height: 130px; padding-top: 14px; overflow-x: auto; }
+    .bar-col { min-width: 24px; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
+    .bar-val { font-size: 9px; color: var(--text); font-weight: 700; }
+    .bar-done { width: 12px; border-radius: 4px; min-height: 2px; }
+    .bar-day { font-size: 9px; color: var(--muted); white-space: nowrap; }
+
+    .sync-stamp {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 10px;
+      text-align: right;
+    }
 
     nav {
       position: fixed; bottom: 0; left: 0; right: 0;
@@ -316,8 +357,8 @@
 <body>
 
   <header>
-        <div class="brand" style="display:flex; flex-direction:row; align-items:center; gap:10px;">
-      <svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo RUNiery">
+    <div class="brand">
+      <svg width="42" height="42" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo RUNiery">
         <defs>
           <linearGradient id="runieryGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#00d285"/>
@@ -325,20 +366,15 @@
           </linearGradient>
         </defs>
         <rect width="64" height="64" rx="16" fill="#0e1015" stroke="#232730" stroke-width="2"/>
-        <!-- Traços de velocidade -->
         <path d="M12 22H26L23 27H9L12 22Z" fill="#00d285" opacity="0.5"/>
         <path d="M10 31H22L19 36H7L10 31Z" fill="#21c4f3" opacity="0.7"/>
-        <!-- R estilizado em itálico atlético -->
         <path d="M24 46L31 18H45C51 18 54 21.5 52.8 26.8C51.9 30.8 49.2 33.8 45.2 34.8L50 46H41.5L37.4 35.6H33.8L31.3 46H24ZM35.4 29.4H41.8C44 29.4 45.4 28.2 45.8 26.4C46.2 24.6 45.1 23.6 42.9 23.6H36.8L35.4 29.4Z" fill="url(#runieryGrad)"/>
       </svg>
       <div>
-        <h1 style="font-style:italic; letter-spacing:-0.6px; font-weight:900; line-height:1;">
-          <span style="background:linear-gradient(90deg,#00d285,#21c4f3); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">RUN</span><span style="color:#f5f7fa;">iery</span>
-        </h1>
-        <span style="font-size:10px; color:#8b93a5; font-weight:600; letter-spacing:0.3px;">Meta anual: 20 barras • 70 flexões</span>
+        <h1><span style="background:linear-gradient(90deg,#00d285,#21c4f3); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">RUN</span><span style="color:#f5f7fa;">iery</span></h1>
+        <span>Meta anual: 20 barras • 70 flexões</span>
       </div>
     </div>
-
     <select id="monthSelect" class="month-select" onchange="changeMonth(this.value)"></select>
   </header>
 
@@ -411,6 +447,24 @@
         </div>
       </div>
 
+      <!-- CORRIDA MANUAL -->
+      <div class="metric-card">
+        <div class="metric-head">
+          <div class="metric-title"><span class="dot" style="background:var(--accent);"></span>Corrida do Dia</div>
+          <div class="metric-meta" id="runPaceHint">Pace: —</div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <small style="font-size:11px; color:var(--muted);">Distância (km)</small>
+            <input id="doneRunKm" class="mini-input" type="number" step="0.1" min="0" inputmode="decimal" onchange="saveDay()" placeholder="Ex: 5.0" />
+          </div>
+          <div>
+            <small style="font-size:11px; color:var(--muted);">Tempo (min)</small>
+            <input id="doneRunMin" class="mini-input" type="number" min="0" inputmode="numeric" onchange="saveDay()" placeholder="Ex: 28" />
+          </div>
+        </div>
+      </div>
+
       <!-- BIOMETRIA (INTERVALS.ICU / ZEPP) -->
       <div class="card">
         <div class="hero-label" style="margin-bottom:4px;">
@@ -439,6 +493,7 @@
             <div class="s">bpm média sono</div>
           </div>
         </div>
+        <div id="lastSyncHoje" class="sync-stamp">Última sincronização: nunca</div>
       </div>
 
       <!-- CRONÔMETRO -->
@@ -467,31 +522,44 @@
       <div id="activitiesList"></div>
     </section>
 
-    <!-- ABA 3: EVOLUÇÃO SEPARADA -->
+    <!-- ABA 3: EVOLUÇÃO (SEMANA / MÊS / TOTAL) -->
     <section id="tab-evolucao" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
       <div class="card">
-        <div class="hero-label">Médias do Mês (Separadas)</div>
-        <div class="split-scores">
-          <div class="score-box">
-            <div class="label" style="color:var(--cyan);">Barras Fixas</div>
-            <div id="avgGradeBarras" class="pct" style="color:var(--cyan);">-</div>
-            <div id="avgPctBarras" class="meta-txt">0% • 0 dias</div>
+        <div class="hero-label">Período dos Gráficos</div>
+        <div class="seg-bar">
+          <button class="seg-btn active" id="seg-semana" onclick="setChartPeriod('semana')">Semana</button>
+          <button class="seg-btn" id="seg-mes" onclick="setChartPeriod('mes')">Mês</button>
+          <button class="seg-btn" id="seg-total" onclick="setChartPeriod('total')">Total</button>
+        </div>
+
+        <div class="grid-3" style="margin-top:12px;">
+          <div class="tot-box">
+            <div class="k" style="color:var(--accent);">Total km</div>
+            <div id="totRunKm" class="v" style="color:var(--accent);">0.0</div>
           </div>
-          <div class="score-box">
-            <div class="label" style="color:var(--orange);">Flexões</div>
-            <div id="avgGradeFlexoes" class="pct" style="color:var(--orange);">-</div>
-            <div id="avgPctFlexoes" class="meta-txt">0% • 0 dias</div>
+          <div class="tot-box">
+            <div class="k" style="color:var(--cyan);">Total Barras</div>
+            <div id="totBarras" class="v" style="color:var(--cyan);">0</div>
+          </div>
+          <div class="tot-box">
+            <div class="k" style="color:var(--orange);">Total Flexões</div>
+            <div id="totFlexoes" class="v" style="color:var(--orange);">0</div>
           </div>
         </div>
       </div>
 
       <div class="card">
-        <div class="metric-title" style="margin-bottom:4px;"><span class="dot" style="background:var(--cyan);"></span>Barras Fixas (Meta vs Feito)</div>
+        <div class="metric-title" style="margin-bottom:4px;"><span class="dot" style="background:var(--accent);"></span>Corrida (km)</div>
+        <div id="chartCorrida" class="bar-chart"></div>
+      </div>
+
+      <div class="card">
+        <div class="metric-title" style="margin-bottom:4px;"><span class="dot" style="background:var(--cyan);"></span>Barras Fixas (reps)</div>
         <div id="chartBarras" class="bar-chart"></div>
       </div>
 
       <div class="card">
-        <div class="metric-title" style="margin-bottom:4px;"><span class="dot" style="background:var(--orange);"></span>Flexões (Meta vs Feito)</div>
+        <div class="metric-title" style="margin-bottom:4px;"><span class="dot" style="background:var(--orange);"></span>Flexões (reps)</div>
         <div id="chartFlexoes" class="bar-chart"></div>
       </div>
     </section>
@@ -513,10 +581,11 @@
       <div class="card">
         <strong style="font-size:15px;">Integração Intervals.icu (Zepp)</strong>
         <p style="font-size:12px; color:var(--muted); margin-top:4px;">Pegue esses dados em intervals.icu → Settings → Developer Settings.</p>
-        <input id="icAthleteId" class="mini-input" type="text" placeholder="Athlete ID (ex: i123456)" />
+        <input id="icAthleteId" class="mini-input" type="text" placeholder="Athlete ID (ex: 0 ou i123456)" />
         <input id="icApiKey" class="mini-input" type="password" placeholder="API Key do Intervals.icu" />
         <button class="btn-primary" onclick="saveIntervalsConfig()">Salvar e Sincronizar Agora</button>
         <p id="icStatus" style="font-size:11px; color:var(--muted); margin-top:8px;">Status: não configurado.</p>
+        <p id="lastSyncAjustes" style="font-size:11px; color:var(--muted); margin-top:4px;">Última sincronização: nunca</p>
       </div>
 
       <div class="card">
@@ -572,6 +641,7 @@
     const API_KEY_STORAGE = 'ranimachine_gemini_api_key';
     const IC_ATHLETE_KEY = 'ranimachine_ic_athlete';
     const IC_API_KEY = 'ranimachine_ic_apikey';
+    const LAST_SYNC_KEY = 'runiery_last_sync';
 
     const DEFAULT_STATE = {
       goals: { barras: 20, flexoes: 70 },
@@ -579,9 +649,9 @@
       activities: [],
       months: {
         '2026-12': [
-          { dia: 29, meta_barras: 3, meta_flexoes: 16, foco: 'Consistência de base', done_barras: null, done_flexoes: null },
-          { dia: 30, meta_barras: 4, meta_flexoes: 17, foco: 'Volume controlado', done_barras: null, done_flexoes: null },
-          { dia: 31, meta_barras: 4, meta_flexoes: 18, foco: 'Fechamento de adaptação', done_barras: null, done_flexoes: null }
+          { dia: 29, meta_barras: 3, meta_flexoes: 16, foco: 'Consistência de base', done_barras: null, done_flexoes: null, run_km: null, run_min: null },
+          { dia: 30, meta_barras: 4, meta_flexoes: 17, foco: 'Volume controlado', done_barras: null, done_flexoes: null, run_km: null, run_min: null },
+          { dia: 31, meta_barras: 4, meta_flexoes: 18, foco: 'Fechamento de adaptação', done_barras: null, done_flexoes: null, run_km: null, run_min: null }
         ],
         '2027-01': Array.from({ length: 31 }, (_, i) => {
           const d = i + 1;
@@ -591,7 +661,7 @@
           else if (d >= 15 && d <= 21) { b = d % 2 === 0 ? 6 : 5; f = 22; foco = 'Consolidação'; }
           else if (d >= 22) { b = 6; f = d >= 28 ? 25 : 24; foco = 'Pico de Janeiro'; }
           if (isLight) { b = Math.max(2, b - 2); f = Math.max(10, Math.round(f * 0.6)); foco = 'Recuperação ativa'; }
-          return { dia: d, meta_barras: b, meta_flexoes: f, foco, done_barras: null, done_flexoes: null };
+          return { dia: d, meta_barras: b, meta_flexoes: f, foco, done_barras: null, done_flexoes: null, run_km: null, run_min: null };
         })
       }
     };
@@ -599,6 +669,7 @@
     let state = loadState();
     let currentMonth = state.months['2026-12'] ? '2026-12' : Object.keys(state.months)[0];
     let currentDayIndex = 0;
+    let chartPeriod = 'semana';
     let restInterval = null;
     let restSeconds = 0;
 
@@ -642,6 +713,23 @@
       return `${names[Number(m) - 1]}/${y}`;
     }
 
+    function formatLastSync(iso) {
+      if (!iso) return 'Última sincronização: nunca';
+      const d = new Date(iso);
+      const dd = String(d.getDate()).padStart(2, '0');
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const yyyy = d.getFullYear();
+      const hh = String(d.getHours()).padStart(2, '0');
+      const min = String(d.getMinutes()).padStart(2, '0');
+      return `Última sincronização: ${dd}/${mm}/${yyyy} às ${hh}:${min}`;
+    }
+
+    function updateSyncLabels() {
+      const txt = formatLastSync(localStorage.getItem(LAST_SYNC_KEY));
+      document.getElementById('lastSyncHoje').textContent = txt;
+      document.getElementById('lastSyncAjustes').textContent = txt;
+    }
+
     function populateMonthSelect() {
       const sel = document.getElementById('monthSelect');
       const keys = Object.keys(state.months).sort();
@@ -675,8 +763,14 @@
       const day = state.months[currentMonth][currentDayIndex];
       const bVal = document.getElementById('doneBarras').value;
       const fVal = document.getElementById('doneFlexoes').value;
+      const kmVal = document.getElementById('doneRunKm').value;
+      const minVal = document.getElementById('doneRunMin').value;
+
       day.done_barras = bVal === '' ? null : parseInt(bVal, 10);
       day.done_flexoes = fVal === '' ? null : parseInt(fVal, 10);
+      day.run_km = kmVal === '' ? null : parseFloat(kmVal);
+      day.run_min = minVal === '' ? null : parseInt(minVal, 10);
+
       persistState();
       renderDay();
       renderCalendar();
@@ -712,6 +806,18 @@
 
       document.getElementById('doneBarras').value = day.done_barras ?? '';
       document.getElementById('doneFlexoes').value = day.done_flexoes ?? '';
+      document.getElementById('doneRunKm').value = day.run_km ?? '';
+      document.getElementById('doneRunMin').value = day.run_min ?? '';
+
+      const paceEl = document.getElementById('runPaceHint');
+      if (day.run_km > 0 && day.run_min > 0) {
+        const pace = day.run_min / day.run_km;
+        const pm = Math.floor(pace);
+        const ps = Math.round((pace - pm) * 60);
+        paceEl.textContent = `Pace: ${pm}:${String(ps).padStart(2, '0')}/km`;
+      } else {
+        paceEl.textContent = 'Pace: —';
+      }
 
       const sb = calcExerciseScore(day.done_barras, day.meta_barras);
       const sf = calcExerciseScore(day.done_flexoes, day.meta_flexoes);
@@ -784,9 +890,11 @@
         const actList = await aResp.json();
         state.activities = actList.sort((a, b) => (b.start_date_local || '').localeCompare(a.start_date_local || ''));
 
+        localStorage.setItem(LAST_SYNC_KEY, new Date().toISOString());
         persistState();
         renderDay();
         renderActivities();
+        updateSyncLabels();
 
         dot.textContent = 'Sincronizado ✓';
         dot.style.color = '#00d285';
@@ -866,41 +974,98 @@
       updateTimerUI();
     }
 
-    function renderBarChart(containerId, days, metaKey, doneKey, color) {
+    function setChartPeriod(period) {
+      chartPeriod = period;
+      ['semana', 'mes', 'total'].forEach(p => {
+        document.getElementById(`seg-${p}`).classList.toggle('active', p === period);
+      });
+      renderStats();
+    }
+
+    function getSeriesByPeriod() {
+      const allKeys = Object.keys(state.months).sort();
+      const allEntries = [];
+      allKeys.forEach(mk => {
+        (state.months[mk] || []).forEach(d => {
+          allEntries.push({
+            date: `${mk}-${String(d.dia).padStart(2, '0')}`,
+            month: mk,
+            dia: d.dia,
+            run_km: Number(d.run_km || 0),
+            barras: Number(d.done_barras || 0),
+            flexoes: Number(d.done_flexoes || 0)
+          });
+        });
+      });
+
+      if (chartPeriod === 'semana') {
+        const currentDays = state.months[currentMonth] || [];
+        const weeks = {};
+        currentDays.forEach(d => {
+          const w = Math.ceil(d.dia / 7);
+          const key = `S${w}`;
+          if (!weeks[key]) weeks[key] = { label: key, run_km: 0, barras: 0, flexoes: 0 };
+          weeks[key].run_km += Number(d.run_km || 0);
+          weeks[key].barras += Number(d.done_barras || 0);
+          weeks[key].flexoes += Number(d.done_flexoes || 0);
+        });
+        return Object.values(weeks);
+      }
+
+      if (chartPeriod === 'mes') {
+        return allKeys.map(mk => {
+          const days = state.months[mk] || [];
+          return {
+            label: formatMonthLabel(mk).slice(0, 3),
+            run_km: days.reduce((s, d) => s + Number(d.run_km || 0), 0),
+            barras: days.reduce((s, d) => s + Number(d.done_barras || 0), 0),
+            flexoes: days.reduce((s, d) => s + Number(d.done_flexoes || 0), 0)
+          };
+        });
+      }
+
+      return [{
+        label: 'Total',
+        run_km: allEntries.reduce((s, e) => s + e.run_km, 0),
+        barras: allEntries.reduce((s, e) => s + e.barras, 0),
+        flexoes: allEntries.reduce((s, e) => s + e.flexoes, 0)
+      }];
+    }
+
+    function renderSimpleBarChart(containerId, items, key, color, isDecimal) {
       const el = document.getElementById(containerId);
-      const maxVal = Math.max(1, ...days.map(d => Math.max(d[metaKey] || 0, d[doneKey] || 0)));
-      el.innerHTML = days.map(d => {
-        const mh = Math.round(((d[metaKey] || 0) / maxVal) * 88);
-        const dh = Math.round(((d[doneKey] || 0) / maxVal) * 88);
+      const maxVal = Math.max(1, ...items.map(i => i[key] || 0));
+      el.innerHTML = items.map(i => {
+        const val = i[key] || 0;
+        const h = Math.round((val / maxVal) * 86);
+        const labelVal = isDecimal ? val.toFixed(1) : val;
         return `
           <div class="bar-col">
-            <div class="bar-pair">
-              <div class="bar-meta" style="height:${mh}px"></div>
-              <div class="bar-done" style="height:${dh}px; background:${color}"></div>
-            </div>
-            <span class="bar-day">${d.dia}</span>
+            <span class="bar-val">${val > 0 ? labelVal : ''}</span>
+            <div class="bar-done" style="height:${h}px; background:${color}"></div>
+            <span class="bar-day">${i.label}</span>
           </div>`;
       }).join('');
     }
 
     function renderStats() {
-      const days = state.months[currentMonth] || [];
-      let bCount = 0, bSumG = 0, bSumP = 0;
-      let fCount = 0, fSumG = 0, fSumP = 0;
-      days.forEach(d => {
-        const sb = calcExerciseScore(d.done_barras, d.meta_barras);
-        if (sb.grade !== null) { bCount++; bSumG += sb.grade; bSumP += sb.pct; }
-        const sf = calcExerciseScore(d.done_flexoes, d.meta_flexoes);
-        if (sf.grade !== null) { fCount++; fSumG += sf.grade; fSumP += sf.pct; }
+      const allKeys = Object.keys(state.months).sort();
+      let tKm = 0, tB = 0, tF = 0;
+      allKeys.forEach(mk => {
+        (state.months[mk] || []).forEach(d => {
+          tKm += Number(d.run_km || 0);
+          tB += Number(d.done_barras || 0);
+          tF += Number(d.done_flexoes || 0);
+        });
       });
+      document.getElementById('totRunKm').textContent = tKm.toFixed(1);
+      document.getElementById('totBarras').textContent = tB;
+      document.getElementById('totFlexoes').textContent = tF;
 
-      document.getElementById('avgGradeBarras').textContent = bCount ? (bSumG / bCount).toFixed(1) : '-';
-      document.getElementById('avgPctBarras').textContent = `${bCount ? Math.round(bSumP / bCount) : 0}% • ${bCount} dias`;
-      document.getElementById('avgGradeFlexoes').textContent = fCount ? (fSumG / fCount).toFixed(1) : '-';
-      document.getElementById('avgPctFlexoes').textContent = `${fCount ? Math.round(fSumP / fCount) : 0}% • ${fCount} dias`;
-
-      renderBarChart('chartBarras', days, 'meta_barras', 'done_barras', '#21c4f3');
-      renderBarChart('chartFlexoes', days, 'meta_flexoes', 'done_flexoes', '#ff8c3a');
+      const series = getSeriesByPeriod();
+      renderSimpleBarChart('chartCorrida', series, 'run_km', '#00d285', true);
+      renderSimpleBarChart('chartBarras', series, 'barras', '#21c4f3', false);
+      renderSimpleBarChart('chartFlexoes', series, 'flexoes', '#ff8c3a', false);
     }
 
     function renderCalendar() {
@@ -910,11 +1075,12 @@
         const sf = calcExerciseScore(d.done_flexoes, d.meta_flexoes);
         const bBadge = sb.grade === null ? '<span class="badge">B: -</span>' : `<span class="badge ${sb.grade >= 4 ? 'good' : 'warn'}">B: ${sb.grade}/5</span>`;
         const fBadge = sf.grade === null ? '<span class="badge">F: -</span>' : `<span class="badge ${sf.grade >= 4 ? 'good' : 'warn'}">F: ${sf.grade}/5</span>`;
+        const runTxt = d.run_km ? ` • ${d.run_km} km` : '';
         return `
           <button class="list-item" onclick="openDay(${idx})">
             <div>
               <strong>Dia ${String(d.dia).padStart(2, '0')} • ${d.foco}</strong>
-              <p>${d.meta_barras} barras • ${d.meta_flexoes} flexões</p>
+              <p>${d.meta_barras} barras • ${d.meta_flexoes} flexões${runTxt}</p>
             </div>
             <div style="display:flex; gap:4px;">${bBadge}${fBadge}</div>
           </button>`;
@@ -976,7 +1142,7 @@
           meta_barras: isLight ? Math.max(2, baseB - 2) : baseB,
           meta_flexoes: isLight ? Math.max(10, Math.round(baseF * 0.6)) : baseF,
           foco: isLight ? 'Recuperação ativa' : 'Progressão mensal',
-          done_barras: null, done_flexoes: null
+          done_barras: null, done_flexoes: null, run_km: null, run_min: null
         };
       });
     }
@@ -996,13 +1162,13 @@
 
     function exportCSV() {
       const days = state.months[currentMonth];
-      const header = 'dia,meta_barras,feito_barras,meta_flexoes,feito_flexoes,foco\n';
-      const rows = days.map(d => `${d.dia},${d.meta_barras},${d.done_barras ?? ''},${d.meta_flexoes},${d.done_flexoes ?? ''},"${d.foco}"`).join('\n');
+      const header = 'dia,meta_barras,feito_barras,meta_flexoes,feito_flexoes,corrida_km,corrida_min,foco\n';
+      const rows = days.map(d => `${d.dia},${d.meta_barras},${d.done_barras ?? ''},${d.meta_flexoes},${d.done_flexoes ?? ''},${d.run_km ?? ''},${d.run_min ?? ''},"${d.foco}"`).join('\n');
       const blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `ranimachine_${currentMonth}.csv`;
+      a.download = `runiery_${currentMonth}.csv`;
       a.click();
       URL.revokeObjectURL(url);
     }
@@ -1020,6 +1186,7 @@
       renderDay();
       renderCalendar();
       renderActivities();
+      updateSyncLabels();
     }
 
     populateMonthSelect();
@@ -1030,3 +1197,4 @@
   </script>
 </body>
 </html>
+
