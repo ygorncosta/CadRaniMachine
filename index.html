@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#000000" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <title>RUNiery</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='64' y2='64' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2300d285'/%3E%3Cstop offset='100%25' stop-color='%2321c4f3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230e1015'/%3E%3Cpath d='M12 22H26L23 27H9L12 22Z' fill='%2300d285' opacity='0.6'/%3E%3Cpath d='M10 31H22L19 36H7L10 31Z' fill='%2321c4f3' opacity='0.8'/%3E%3Cpath d='M24 46L31 18H45C51 18 54 21.5 52.8 26.8C51.9 30.8 49.2 33.8 45.2 34.8L50 46H41.5L37.4 35.6H33.8L31.3 46H24ZM35.4 29.4H41.8C44 29.4 45.4 28.2 45.8 26.4C46.2 24.6 45.1 23.6 42.9 23.6H36.8L35.4 29.4Z' fill='url(%23g)'/%3E%3C/svg%3E" />
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='64' y2='64' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2300d285'/%3E%3Cstop offset='100%25' stop-color='%2321c4f3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230e1015'/%3E%3Cpath d='M12 22H26L23 27H9L12 22Z' fill='%2300d285' opacity='0.6'/%3E%3Cpath d='M10 31H22L19 36H7L10 31Z' fill='%2321c4f3' opacity='0.8'/%3E%3Cpath d='M24 46L31 18H45C51 18 54 21.5 52.8 26.8C51.9 30.8 49.2 33.8 45.2 34.8L50 46H41.5L37.4 35.6H33.8L31.3 46H24ZM35.4 29.4H41.8C44 29.4 45.4 28.2 45.8 26.4C46.2 24.6 45.1 23.6 42.9 23.6H36.8L35.4 29.4Z' fill='url(%23g)'/%3E%3C/svg%3E" />
-<meta name="mobile-web-app-capable" content="yes" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='64' y2='64' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2300d285'/%3E%3Cstop offset='100%25' stop-color='%2321c4f3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230e1015'/%3E%3Cpath d='M12 22H26L23 27H9L12 22Z' fill='%2300d285' opacity='0.6'/%3E%3Cpath d='M10 31H22L19 36H7L10 31Z' fill='%2321c4f3' opacity='0.8'/%3E%3Cpath d='M24 46L31 18H45C51 18 54 21.5 52.8 26.8C51.9 30.8 49.2 33.8 45.2 34.8L50 46H41.5L37.4 35.6H33.8L31.3 46H24ZM35.4 29.4H41.8C44 29.4 45.4 28.2 45.8 26.4C46.2 24.6 45.1 23.6 42.9 23.6H36.8L35.4 29.4Z' fill='url(%23g)'/%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #000000;
@@ -136,7 +136,7 @@
     .date-center strong { font-size: 15px; display: block; }
     .date-center small { font-size: 11px; color: var(--accent); font-weight: 600; }
 
-    /* --- PAINEL PRONTIDÃO (ESTILO PRINT) --- */
+    /* --- PAINEL PRONTIDÃO --- */
     .readiness-card {
       background: linear-gradient(180deg, #161920 0%, #101216 100%);
       border: 1px solid #222630;
@@ -407,6 +407,22 @@
     .h-tile .v { font-size: 20px; font-weight: 800; margin-top: 4px; }
     .h-tile .s { font-size: 10px; color: var(--muted); margin-top: 2px; }
 
+    .run-auto-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .run-tile {
+      background: #0c0e12;
+      border: 1px solid #1f232c;
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+    .run-tile .k { font-size: 10px; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+    .run-tile .v { font-size: 18px; font-weight: 800; margin-top: 4px; color: var(--accent); }
+    .run-auto-note { font-size: 10.5px; color: var(--muted); margin-top: 8px; text-align: center; }
+
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 
@@ -555,7 +571,7 @@
         <button type="button" class="date-btn" onclick="shiftDay(1)">›</button>
       </div>
 
-      <!-- NOVO PAINEL DE PRONTIDÃO (ESTILO PRINT) -->
+      <!-- PAINEL DE PRONTIDÃO -->
       <div class="readiness-card">
         <div class="r-top">
           <div>
@@ -671,22 +687,27 @@
         </div>
       </div>
 
-      <!-- CORRIDA MANUAL -->
+      <!-- CORRIDA AUTOMÁTICA (INTERVALS.ICU) -->
       <div class="metric-card">
         <div class="metric-head">
           <div class="metric-title"><span class="dot" style="background:var(--accent);"></span>Corrida do Dia</div>
-          <div class="metric-meta" id="runPaceHint">Meta: 4km @ 4:37</div>
+          <button type="button" class="btn-sync" onclick="syncIntervals()">↻ Sync</button>
         </div>
-        <div class="grid-2">
-          <div>
-            <small style="font-size:11px; color:var(--muted);">Distância (km)</small>
-            <input id="doneRunKm" class="mini-input" type="number" step="0.1" min="0" inputmode="decimal" oninput="saveDay()" onchange="saveDay()" placeholder="Ex: 4.0" />
+        <div class="run-auto-grid">
+          <div class="run-tile">
+            <div class="k">Distância</div>
+            <div id="autoRunKm" class="v">—</div>
           </div>
-          <div>
-            <small style="font-size:11px; color:var(--muted);">Tempo (min)</small>
-            <input id="doneRunMin" class="mini-input" type="number" min="0" inputmode="numeric" oninput="saveDay()" onchange="saveDay()" placeholder="Ex: 18" />
+          <div class="run-tile">
+            <div class="k">Tempo</div>
+            <div id="autoRunMin" class="v" style="color:var(--cyan);">—</div>
+          </div>
+          <div class="run-tile">
+            <div class="k">Pace</div>
+            <div id="autoRunPace" class="v" style="color:var(--text);">—</div>
           </div>
         </div>
+        <div id="runPaceHint" class="run-auto-note">Importado automaticamente do Intervals.icu</div>
       </div>
 
       <!-- BIOMETRIA COMPACTA (PESO + FC REPOUSO) -->
@@ -1028,6 +1049,33 @@
       renderReadinessPanel(dateIso);
     }
 
+    function isRunActivity(a) {
+      const t = (a.type || '').toLowerCase();
+      return t.includes('run') || t.includes('corrida');
+    }
+
+    function importRunsFromActivities() {
+      const byDate = {};
+      state.activities.forEach(a => {
+        if (!isRunActivity(a)) return;
+        const dateStr = (a.start_date_local || '').slice(0, 10);
+        if (!dateStr) return;
+        if (!byDate[dateStr]) byDate[dateStr] = { dist: 0, secs: 0 };
+        byDate[dateStr].dist += Number(a.distance || 0);
+        byDate[dateStr].secs += Number(a.moving_time || 0);
+      });
+
+      Object.keys(state.months).forEach(mk => {
+        (state.months[mk] || []).forEach(d => {
+          const iso = `${mk}-${String(d.dia).padStart(2, '0')}`;
+          if (byDate[iso] && byDate[iso].dist > 0) {
+            d.run_km = Number((byDate[iso].dist / 1000).toFixed(2));
+            d.run_min = Math.round(byDate[iso].secs / 60);
+          }
+        });
+      });
+    }
+
     function renderReadinessPanel(dateIso) {
       const w = state.wellness[dateIso] || {};
       const bc = state.biocharge[dateIso] ?? 75;
@@ -1037,7 +1085,6 @@
       if (slider) slider.value = bc;
       if (bcLbl) bcLbl.textContent = `${bc}/100`;
 
-      // Sono
       const sleepTxt = w.sleepSecs ? formatHoursMin(w.sleepSecs) : '—';
       document.getElementById('trioSleepVal').textContent = sleepTxt;
       const sSt = document.getElementById('trioSleepSt');
@@ -1051,7 +1098,6 @@
       }
       document.getElementById('trioSleepSub').textContent = w.sleepScore ? `nota ${w.sleepScore}` : 'nota —';
 
-      // HRV / Recuperação
       const hrvVals = Object.values(state.wellness).map(x => x.hrv).filter(v => typeof v === 'number' && v > 0);
       const avgHrv = hrvVals.length ? (hrvVals.reduce((a, b) => a + b, 0) / hrvVals.length) : null;
       document.getElementById('trioHrvVal').textContent = w.hrv ? `${Math.round(w.hrv)} ms` : '—';
@@ -1065,7 +1111,6 @@
       }
       document.getElementById('trioHrvSub').textContent = avgHrv ? `base ${avgHrv.toFixed(1)} ms` : 'VFC / HRV';
 
-      // Carga / Fadiga (ATL)
       const hasAtl = w.atl !== null && w.atl !== undefined;
       document.getElementById('trioLoadVal').textContent = hasAtl ? `${Number(w.atl).toFixed(1)}` : '—';
       const lSt = document.getElementById('trioLoadSt');
@@ -1077,17 +1122,15 @@
         lSt.textContent = '—'; lSt.style.color = '#8b93a5';
       }
 
-      // Cálculo da Prontidão (0–100)
-      let score = bc;
       const parts = [bc];
       if (w.sleepScore) parts.push(w.sleepScore);
       else if (w.sleepSecs) parts.push(Math.min(100, Math.round((w.sleepSecs / 28800) * 90)));
       if (w.hrv && avgHrv) parts.push(Math.min(100, Math.max(30, Math.round((w.hrv / avgHrv) * 80))));
-      score = Math.round(parts.reduce((a, b) => a + b, 0) / parts.length);
+      const score = Math.round(parts.reduce((a, b) => a + b, 0) / parts.length);
 
       let color = '#00d285', level = 'ALTA', headline = 'Recuperação em dia.', advice = 'Dia bom para treinar forte.';
       if (score < 55) {
-        color = '#ff4d67'; level = 'BAIXA'; headline = 'Priorize recuperação.'; advice = 'Reduza a carga hoje e foque em descanso.';
+        color = '#ff4d67'; level = 'BAIXA', headline = 'Priorize recuperação.'; advice = 'Reduza a carga hoje e foque em descanso.';
       } else if (score < 72) {
         color = '#ff8c3a'; level = 'MÉDIA'; headline = 'Treino moderado.'; advice = 'Mantenha o volume controlado.';
       }
@@ -1141,13 +1184,9 @@
       if (!day) return;
       const bVal = document.getElementById('doneBarras').value;
       const fVal = document.getElementById('doneFlexoes').value;
-      const kmVal = document.getElementById('doneRunKm').value;
-      const minVal = document.getElementById('doneRunMin').value;
 
       day.done_barras = bVal === '' ? null : parseInt(bVal, 10);
       day.done_flexoes = fVal === '' ? null : parseInt(fVal, 10);
-      day.run_km = kmVal === '' ? null : parseFloat(kmVal);
-      day.run_min = minVal === '' ? null : parseInt(minVal, 10);
 
       persistState();
       updateDayReadouts(day);
@@ -1176,14 +1215,28 @@
     }
 
     function updateDayReadouts(day) {
-      const paceEl = document.getElementById('runPaceHint');
-      if (day.run_km > 0 && day.run_min > 0) {
-        const pace = day.run_min / day.run_km;
-        const pm = Math.floor(pace);
-        const ps = Math.round((pace - pm) * 60);
-        paceEl.textContent = `Pace: ${pm}:${String(ps).padStart(2, '0')}/km`;
+      const kmEl = document.getElementById('autoRunKm');
+      const minEl = document.getElementById('autoRunMin');
+      const paceEl = document.getElementById('autoRunPace');
+      const hintEl = document.getElementById('runPaceHint');
+
+      if (day.run_km && day.run_km > 0) {
+        kmEl.textContent = `${Number(day.run_km).toFixed(2)} km`;
+        minEl.textContent = day.run_min ? `${day.run_min} min` : '—';
+        if (day.run_min && day.run_min > 0) {
+          const pace = day.run_min / day.run_km;
+          const pm = Math.floor(pace);
+          const ps = Math.round((pace - pm) * 60);
+          paceEl.textContent = `${pm}:${String(ps).padStart(2, '0')}/km`;
+        } else {
+          paceEl.textContent = '—';
+        }
+        hintEl.textContent = `Meta: ${state.goals.run_km}km @ ${state.goals.run_pace} • Importado do Intervals.icu`;
       } else {
-        paceEl.textContent = `Meta: ${state.goals.run_km}km @ ${state.goals.run_pace}`;
+        kmEl.textContent = '—';
+        minEl.textContent = '—';
+        paceEl.textContent = '—';
+        hintEl.textContent = 'Nenhuma corrida encontrada neste dia no Intervals.icu';
       }
 
       const sb = calcExerciseScore(day.done_barras, day.meta_barras);
@@ -1212,8 +1265,6 @@
 
       document.getElementById('doneBarras').value = day.done_barras ?? '';
       document.getElementById('doneFlexoes').value = day.done_flexoes ?? '';
-      document.getElementById('doneRunKm').value = day.run_km ?? '';
-      document.getElementById('doneRunMin').value = day.run_min ?? '';
 
       updateDayReadouts(day);
 
@@ -1400,14 +1451,19 @@ Responda APENAS JSON válido no formato:
         const actList = await aResp.json();
         state.activities = actList.sort((a, b) => (b.start_date_local || '').localeCompare(a.start_date_local || ''));
 
+        // Importa automaticamente todas as corridas para os dias correspondentes
+        importRunsFromActivities();
+
         localStorage.setItem(LAST_SYNC_KEY, new Date().toISOString());
         persistState();
         renderDay();
+        renderCalendar();
         renderActivities();
+        renderStats();
         updateSyncLabels();
 
         if (dot) { dot.textContent = 'Sincronizado ✓'; dot.style.color = '#00d285'; }
-        if (status) { status.textContent = `✓ Conectado! ${state.activities.length} treinos carregados.`; status.style.color = '#00d285'; }
+        if (status) { status.textContent = `✓ Conectado! ${state.activities.length} treinos e corridas importadas.`; status.style.color = '#00d285'; }
         if (actStatus) actStatus.textContent = `Últimos 30 dias (${state.activities.length} atividades)`;
       } catch (err) {
         if (dot) { dot.textContent = 'Erro na sync'; dot.style.color = '#ff4d67'; }
@@ -1680,6 +1736,7 @@ Responda APENAS JSON válido:
               foco: x.foco || 'Treino diário',
               done_barras: null, done_flexoes: null, run_km: null, run_min: null
             }));
+            importRunsFromActivities();
             persistState();
             currentMonth = nextKey;
             currentDayIndex = 0;
@@ -1695,6 +1752,7 @@ Responda APENAS JSON válido:
       }
 
       state.months[nextKey] = generateFallbackMonth(days, daysInMonth);
+      importRunsFromActivities();
       persistState();
       currentMonth = nextKey;
       currentDayIndex = 0;
