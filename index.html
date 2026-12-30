@@ -133,6 +133,102 @@
     .date-center strong { font-size: 15px; display: block; }
     .date-center small { font-size: 11px; color: var(--accent); font-weight: 600; }
 
+    /* --- PAINEL PRONTIDÃO (ESTILO PRINT) --- */
+    .readiness-card {
+      background: linear-gradient(180deg, #161920 0%, #101216 100%);
+      border: 1px solid #222630;
+      border-radius: 24px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .r-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .r-headline { font-size: 20px; font-weight: 800; letter-spacing: -0.4px; line-height: 1.15; }
+    .r-sub { font-size: 12px; color: var(--muted); margin-top: 3px; font-weight: 600; }
+    .r-ring-wrap {
+      position: relative;
+      width: 176px;
+      height: 138px;
+      margin: 2px auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .r-ring-center {
+      position: absolute;
+      top: 46px;
+      left: 0;
+      right: 0;
+      text-align: center;
+    }
+    .r-ring-label { font-size: 10px; font-weight: 700; color: var(--muted); letter-spacing: 0.8px; text-transform: uppercase; }
+    .r-ring-val { font-size: 44px; font-weight: 900; line-height: 1; margin: 2px 0 6px; letter-spacing: -1px; }
+    .r-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border: 1px solid rgba(0,210,133,0.4);
+      background: rgba(0,210,133,0.12);
+      color: var(--accent);
+    }
+    .r-trio {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .r-mini {
+      background: #0c0e12;
+      border: 1px solid #1f232c;
+      border-radius: 14px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+    .r-mini .k { font-size: 9.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .r-mini .v { font-size: 16px; font-weight: 800; margin: 4px 0 2px; }
+    .r-mini .st { font-size: 10.5px; font-weight: 700; }
+    .r-mini .sub { font-size: 9px; color: var(--muted); margin-top: 2px; }
+
+    .biocharge-box {
+      background: #0c0e12;
+      border: 1px solid #1f232c;
+      border-radius: 14px;
+      padding: 11px 12px;
+    }
+    .bc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      margin-bottom: 6px;
+    }
+    .bc-head strong { color: var(--text); }
+    .bc-head span { color: var(--muted); font-weight: 600; }
+    .bc-slider {
+      width: 100%;
+      accent-color: var(--accent);
+      height: 6px;
+      cursor: pointer;
+    }
+    .r-summary {
+      font-size: 11.5px;
+      color: #c8d0df;
+      text-align: center;
+      line-height: 1.4;
+      font-weight: 600;
+    }
+
     .hero-card {
       background: linear-gradient(180deg, #171a21 0%, #111317 100%);
       border-radius: 22px;
@@ -395,7 +491,7 @@
     .sync-stamp {
       font-size: 10px;
       color: var(--muted);
-      margin-top: 10px;
+      margin-top: 2px;
       text-align: right;
     }
 
@@ -454,6 +550,62 @@
           <small id="currentFocusLabel">Consistência de base</small>
         </div>
         <button type="button" class="date-btn" onclick="shiftDay(1)">›</button>
+      </div>
+
+      <!-- NOVO PAINEL DE PRONTIDÃO (ESTILO PRINT) -->
+      <div class="readiness-card">
+        <div class="r-top">
+          <div>
+            <div id="rHeadline" class="r-headline">Recuperação em dia.</div>
+            <div id="rSubline" class="r-sub">Prontidão — • sono —</div>
+          </div>
+          <button type="button" class="btn-sync" onclick="syncIntervals()">↻ Sync</button>
+        </div>
+
+        <div class="r-ring-wrap">
+          <svg width="176" height="138" viewBox="0 0 176 138">
+            <path d="M 28 122 A 68 68 0 1 1 148 122" fill="none" stroke="#232730" stroke-width="14" stroke-linecap="round"/>
+            <path id="rArc" d="M 28 122 A 68 68 0 1 1 148 122" fill="none" stroke="#00d285" stroke-width="14" stroke-linecap="round"
+                  stroke-dasharray="304" stroke-dashoffset="304" style="transition: stroke-dashoffset 0.5s ease, stroke 0.3s ease;"/>
+          </svg>
+          <div class="r-ring-center">
+            <div class="r-ring-label">Prontidão</div>
+            <div id="rScore" class="r-ring-val">—</div>
+            <div id="rStatusPill" class="r-pill">• —</div>
+          </div>
+        </div>
+
+        <div class="r-trio">
+          <div class="r-mini">
+            <div class="k">Sono</div>
+            <div id="trioSleepVal" class="v">—</div>
+            <div id="trioSleepSt" class="st" style="color:var(--muted);">—</div>
+            <div id="trioSleepSub" class="sub">nota —</div>
+          </div>
+          <div class="r-mini">
+            <div class="k">Recuperação</div>
+            <div id="trioHrvVal" class="v">—</div>
+            <div id="trioHrvSt" class="st" style="color:var(--muted);">—</div>
+            <div id="trioHrvSub" class="sub">VFC / HRV</div>
+          </div>
+          <div class="r-mini">
+            <div class="k">Carga</div>
+            <div id="trioLoadVal" class="v">—</div>
+            <div id="trioLoadSt" class="st" style="color:var(--muted);">—</div>
+            <div class="sub">ATL fadiga</div>
+          </div>
+        </div>
+
+        <div class="biocharge-box">
+          <div class="bc-head">
+            <span><strong>BioCharge</strong> (ajustado por você)</span>
+            <span id="bcLabel">75/100</span>
+          </div>
+          <input id="bcSlider" class="bc-slider" type="range" min="0" max="100" value="75" oninput="saveBioCharge(this.value)" />
+        </div>
+
+        <div id="rSummary" class="r-summary">Sincronize com o Intervals.icu ou ajuste seu BioCharge para ver o resumo do dia.</div>
+        <div id="lastSyncHoje" class="sync-stamp">Última sincronização: nunca</div>
       </div>
 
       <!-- SCORE SEPARADO: BARRAS E FLEXÕES -->
@@ -534,18 +686,12 @@
         </div>
       </div>
 
-      <!-- BIOMETRIA (INTERVALS.ICU / ZEPP) -->
+      <!-- BIOMETRIA COMPACTA (PESO + FC REPOUSO) -->
       <div class="card">
         <div class="hero-label" style="margin-bottom:4px;">
-          <span>Biometria • Intervals.icu</span>
-          <button type="button" class="btn-sync" onclick="syncIntervals()">↻ Sincronizar</button>
+          <span>Corpo &amp; Coração • Intervals.icu</span>
         </div>
         <div class="health-grid">
-          <div class="h-tile">
-            <div class="k">Nota de Sono</div>
-            <div id="bioSleepScore" class="v" style="color:var(--purple);">—</div>
-            <div id="bioSleepHours" class="s">Duração: —</div>
-          </div>
           <div class="h-tile">
             <div class="k">Peso</div>
             <div id="bioWeight" class="v" style="color:var(--accent);">—</div>
@@ -556,13 +702,7 @@
             <div id="bioRhr" class="v" style="color:var(--danger);">—</div>
             <div class="s">bpm acordado</div>
           </div>
-          <div class="h-tile">
-            <div class="k">Fadiga (ATL)</div>
-            <div id="bioFatigue" class="v" style="color:var(--orange);">—</div>
-            <div class="s">carga recente</div>
-          </div>
         </div>
-        <div id="lastSyncHoje" class="sync-stamp">Última sincronização: nunca</div>
       </div>
     </section>
 
@@ -604,7 +744,6 @@
         </div>
       </div>
 
-      <!-- CORRIDA: DIÁRIO + SOMA -->
       <div class="card">
         <div class="metric-title"><span class="dot" style="background:var(--accent);"></span>Corrida (km)</div>
         <div class="chart-section-label">Por dia (mês atual)</div>
@@ -613,7 +752,6 @@
         <div id="chartCorrida" class="bar-chart"></div>
       </div>
 
-      <!-- BARRAS: DIÁRIO + SOMA -->
       <div class="card">
         <div class="metric-title"><span class="dot" style="background:var(--cyan);"></span>Barras Fixas (reps)</div>
         <div class="chart-section-label">Por dia (mês atual)</div>
@@ -622,7 +760,6 @@
         <div id="chartBarras" class="bar-chart"></div>
       </div>
 
-      <!-- FLEXÕES: DIÁRIO + SOMA -->
       <div class="card">
         <div class="metric-title"><span class="dot" style="background:var(--orange);"></span>Flexões (reps)</div>
         <div class="chart-section-label">Por dia (mês atual)</div>
@@ -725,6 +862,7 @@
     const DEFAULT_STATE = {
       goals: { barras: 20, flexoes: 70, run_km: 4, run_pace: '4:37' },
       wellness: {},
+      biocharge: {},
       activities: [],
       lastAiNote: '',
       months: {
@@ -755,6 +893,7 @@
         if (!parsed.goals.run_km) parsed.goals.run_km = 4;
         if (!parsed.goals.run_pace) parsed.goals.run_pace = '4:37';
         if (!parsed.wellness) parsed.wellness = {};
+        if (!parsed.biocharge) parsed.biocharge = {};
         if (!parsed.activities) parsed.activities = [];
         if (!parsed.months || typeof parsed.months !== 'object') parsed.months = JSON.parse(JSON.stringify(DEFAULT_STATE.months));
         if (Array.isArray(parsed.months['2026-12'])) {
@@ -801,6 +940,13 @@
       const [y, m] = key.split('-');
       const names = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
       return `${names[Number(m) - 1]}/${y}`;
+    }
+
+    function formatHoursMin(secs) {
+      if (!secs) return '—';
+      const h = Math.floor(secs / 3600);
+      const m = Math.round((secs % 3600) / 60);
+      return `${h}h${String(m).padStart(2, '0')}m`;
     }
 
     function formatLastSync(iso) {
@@ -870,6 +1016,101 @@
       if (!days.length) return;
       currentDayIndex = Math.max(0, Math.min(days.length - 1, currentDayIndex + delta));
       renderDay();
+    }
+
+    function saveBioCharge(val) {
+      const dateIso = getCurrentDateIso();
+      state.biocharge[dateIso] = parseInt(val, 10);
+      persistState();
+      renderReadinessPanel(dateIso);
+    }
+
+    function renderReadinessPanel(dateIso) {
+      const w = state.wellness[dateIso] || {};
+      const bc = state.biocharge[dateIso] ?? 75;
+
+      const slider = document.getElementById('bcSlider');
+      const bcLbl = document.getElementById('bcLabel');
+      if (slider) slider.value = bc;
+      if (bcLbl) bcLbl.textContent = `${bc}/100`;
+
+      // Sono
+      const sleepTxt = w.sleepSecs ? formatHoursMin(w.sleepSecs) : '—';
+      document.getElementById('trioSleepVal').textContent = sleepTxt;
+      const sSt = document.getElementById('trioSleepSt');
+      if (w.sleepSecs) {
+        const hrs = w.sleepSecs / 3600;
+        if (hrs >= 7.5) { sSt.textContent = 'bom'; sSt.style.color = '#00d285'; }
+        else if (hrs >= 6) { sSt.textContent = 'ok'; sSt.style.color = '#21c4f3'; }
+        else { sSt.textContent = 'curto'; sSt.style.color = '#ff8c3a'; }
+      } else {
+        sSt.textContent = '—'; sSt.style.color = '#8b93a5';
+      }
+      document.getElementById('trioSleepSub').textContent = w.sleepScore ? `nota ${w.sleepScore}` : 'nota —';
+
+      // HRV / Recuperação
+      const hrvVals = Object.values(state.wellness).map(x => x.hrv).filter(v => typeof v === 'number' && v > 0);
+      const avgHrv = hrvVals.length ? (hrvVals.reduce((a, b) => a + b, 0) / hrvVals.length) : null;
+      document.getElementById('trioHrvVal').textContent = w.hrv ? `${Math.round(w.hrv)} ms` : '—';
+      const hSt = document.getElementById('trioHrvSt');
+      if (w.hrv && avgHrv) {
+        if (w.hrv >= avgHrv * 0.92 && w.hrv <= avgHrv * 1.1) { hSt.textContent = 'estável'; hSt.style.color = '#00d285'; }
+        else if (w.hrv > avgHrv * 1.1) { hSt.textContent = 'alta'; hSt.style.color = '#21c4f3'; }
+        else { hSt.textContent = 'baixa'; hSt.style.color = '#ff8c3a'; }
+      } else {
+        hSt.textContent = '—'; hSt.style.color = '#8b93a5';
+      }
+      document.getElementById('trioHrvSub').textContent = avgHrv ? `base ${avgHrv.toFixed(1)} ms` : 'VFC / HRV';
+
+      // Carga / Fadiga (ATL)
+      const hasAtl = w.atl !== null && w.atl !== undefined;
+      document.getElementById('trioLoadVal').textContent = hasAtl ? `${Number(w.atl).toFixed(1)}` : '—';
+      const lSt = document.getElementById('trioLoadSt');
+      if (hasAtl) {
+        if (w.atl >= 60) { lSt.textContent = 'alta'; lSt.style.color = '#ff4d67'; }
+        else if (w.atl >= 35) { lSt.textContent = 'moderada'; lSt.style.color = '#ff8c3a'; }
+        else { lSt.textContent = 'baixa'; lSt.style.color = '#00d285'; }
+      } else {
+        lSt.textContent = '—'; lSt.style.color = '#8b93a5';
+      }
+
+      // Cálculo da Prontidão (0–100)
+      let score = bc;
+      const parts = [bc];
+      if (w.sleepScore) parts.push(w.sleepScore);
+      else if (w.sleepSecs) parts.push(Math.min(100, Math.round((w.sleepSecs / 28800) * 90)));
+      if (w.hrv && avgHrv) parts.push(Math.min(100, Math.max(30, Math.round((w.hrv / avgHrv) * 80))));
+      score = Math.round(parts.reduce((a, b) => a + b, 0) / parts.length);
+
+      let color = '#00d285', level = 'ALTA', headline = 'Recuperação em dia.', advice = 'Dia bom para treinar forte.';
+      if (score < 55) {
+        color = '#ff4d67'; level = 'BAIXA'; headline = 'Priorize recuperação.'; advice = 'Reduza a carga hoje e foque em descanso.';
+      } else if (score < 72) {
+        color = '#ff8c3a'; level = 'MÉDIA'; headline = 'Treino moderado.'; advice = 'Mantenha o volume controlado.';
+      }
+
+      document.getElementById('rHeadline').textContent = headline;
+      document.getElementById('rSubline').textContent = `Prontidão ${score} • sono ${sleepTxt}`;
+      document.getElementById('rScore').textContent = score;
+      const arc = document.getElementById('rArc');
+      if (arc) {
+        const dash = 304 - Math.round((Math.min(100, Math.max(0, score)) / 100) * 304);
+        arc.style.strokeDashoffset = dash;
+        arc.style.stroke = color;
+      }
+      const pill = document.getElementById('rStatusPill');
+      if (pill) {
+        pill.textContent = `• ${level}`;
+        pill.style.color = color;
+        pill.style.borderColor = color;
+        pill.style.background = `${color}22`;
+      }
+
+      const bits = [];
+      if (w.sleepSecs) bits.push(`Sono de ${sleepTxt}`);
+      if (w.hrv) bits.push(`VFC ${hSt.textContent}`);
+      bits.push(`BioCharge ${bc >= 70 ? 'alto' : (bc >= 45 ? 'médio' : 'baixo')}`);
+      document.getElementById('rSummary').textContent = `${bits.join(' • ')} — ${advice}`;
     }
 
     function stepInput(id, delta) {
@@ -974,12 +1215,11 @@
       updateDayReadouts(day);
 
       const dateIso = getCurrentDateIso();
+      renderReadinessPanel(dateIso);
+
       const w = state.wellness[dateIso] || {};
-      document.getElementById('bioSleepScore').textContent = w.sleepScore ?? '—';
-      document.getElementById('bioSleepHours').textContent = w.sleepSecs ? `Duração: ${(w.sleepSecs / 3600).toFixed(1)}h` : 'Duração: —';
       document.getElementById('bioWeight').textContent = (w.weight !== null && w.weight !== undefined) ? `${Number(w.weight).toFixed(1)}` : '—';
       document.getElementById('bioRhr').textContent = w.restingHR ? `${w.restingHR}` : '—';
-      document.getElementById('bioFatigue').textContent = (w.atl !== null && w.atl !== undefined) ? `${Math.round(w.atl)}` : '—';
 
       if (state.lastAiNote) {
         const h = document.getElementById('aiFeedbackHoje');
@@ -1143,6 +1383,7 @@ Responda APENAS JSON válido no formato:
               sleepScore: item.sleepScore ?? null,
               sleepSecs: item.sleepSecs ?? null,
               restingHR: item.restingHR ?? null,
+              hrv: item.hrv ?? null,
               weight: item.weight ?? null,
               atl: item.atl ?? null
             };
