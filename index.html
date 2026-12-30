@@ -249,6 +249,8 @@
       font-weight: 800;
       text-align: center;
       outline: none;
+      -webkit-user-select: text;
+      user-select: text;
     }
     .step-btn {
       height: 44px;
@@ -286,7 +288,10 @@
 
     .mini-input {
       width: 100%; height: 38px; background: #0c0e12; border: 1px solid var(--border);
-      border-radius: 10px; color: var(--text); font-size: 13px; font-weight: 600; padding: 0 10px; margin-top: 6px; outline: none;
+      border-radius: 10px; color: var(--text); font-size: 13px; font-weight: 600;
+      padding: 0 10px; margin-top: 6px; outline: none;
+      -webkit-user-select: text;
+      user-select: text;
     }
 
     .seg-bar {
@@ -409,12 +414,12 @@
     <!-- ABA 1: HOJE -->
     <section id="tab-hoje" style="display:flex; flex-direction:column; gap:12px;">
       <div class="date-bar">
-        <button class="date-btn" onclick="shiftDay(-1)">‹</button>
+        <button type="button" class="date-btn" onclick="shiftDay(-1)">‹</button>
         <div class="date-center">
-          <strong id="currentDateLabel">--/--</strong>
-          <small id="currentFocusLabel">Foco do dia</small>
+          <strong id="currentDateLabel">29/12</strong>
+          <small id="currentFocusLabel">Consistência de base</small>
         </div>
-        <button class="date-btn" onclick="shiftDay(1)">›</button>
+        <button type="button" class="date-btn" onclick="shiftDay(1)">›</button>
       </div>
 
       <!-- SCORE SEPARADO: BARRAS E FLEXÕES -->
@@ -449,10 +454,10 @@
           <div id="barBarras" class="progress-fill" style="width:0%; background:var(--cyan);"></div>
         </div>
         <div class="controls">
-          <button class="step-btn" onclick="stepInput('doneBarras', -1)">−</button>
-          <input id="doneBarras" class="num-input" type="number" min="0" inputmode="numeric" onchange="saveDay()" placeholder="0" />
-          <button class="step-btn cyan" onclick="stepInput('doneBarras', 1)">+1</button>
-          <button class="step-btn cyan" onclick="hitMetaBarras()">Meta</button>
+          <button type="button" class="step-btn" onclick="stepInput('doneBarras', -1)">−</button>
+          <input id="doneBarras" class="num-input" type="number" min="0" inputmode="numeric" oninput="saveDay()" onchange="saveDay()" placeholder="0" />
+          <button type="button" class="step-btn cyan" onclick="stepInput('doneBarras', 1)">+1</button>
+          <button type="button" class="step-btn cyan" onclick="hitMetaBarras()">Meta</button>
         </div>
       </div>
 
@@ -466,10 +471,10 @@
           <div id="barFlexoes" class="progress-fill" style="width:0%; background:var(--orange);"></div>
         </div>
         <div class="controls">
-          <button class="step-btn" onclick="stepInput('doneFlexoes', -1)">−</button>
-          <input id="doneFlexoes" class="num-input" type="number" min="0" inputmode="numeric" onchange="saveDay()" placeholder="0" />
-          <button class="step-btn orange" onclick="stepInput('doneFlexoes', 5)">+5</button>
-          <button class="step-btn orange" onclick="hitMetaFlexoes()">Meta</button>
+          <button type="button" class="step-btn" onclick="stepInput('doneFlexoes', -1)">−</button>
+          <input id="doneFlexoes" class="num-input" type="number" min="0" inputmode="numeric" oninput="saveDay()" onchange="saveDay()" placeholder="0" />
+          <button type="button" class="step-btn orange" onclick="stepInput('doneFlexoes', 5)">+5</button>
+          <button type="button" class="step-btn orange" onclick="hitMetaFlexoes()">Meta</button>
         </div>
       </div>
 
@@ -482,11 +487,11 @@
         <div class="grid-2">
           <div>
             <small style="font-size:11px; color:var(--muted);">Distância (km)</small>
-            <input id="doneRunKm" class="mini-input" type="number" step="0.1" min="0" inputmode="decimal" onchange="saveDay()" placeholder="Ex: 4.0" />
+            <input id="doneRunKm" class="mini-input" type="number" step="0.1" min="0" inputmode="decimal" oninput="saveDay()" onchange="saveDay()" placeholder="Ex: 4.0" />
           </div>
           <div>
             <small style="font-size:11px; color:var(--muted);">Tempo (min)</small>
-            <input id="doneRunMin" class="mini-input" type="number" min="0" inputmode="numeric" onchange="saveDay()" placeholder="Ex: 18" />
+            <input id="doneRunMin" class="mini-input" type="number" min="0" inputmode="numeric" oninput="saveDay()" onchange="saveDay()" placeholder="Ex: 18" />
           </div>
         </div>
       </div>
@@ -495,7 +500,7 @@
       <div class="card">
         <div class="hero-label" style="margin-bottom:4px;">
           <span>Biometria • Intervals.icu</span>
-          <button class="btn-sync" onclick="syncIntervals()">↻ Sincronizar</button>
+          <button type="button" class="btn-sync" onclick="syncIntervals()">↻ Sincronizar</button>
         </div>
         <div class="health-grid">
           <div class="h-tile">
@@ -530,7 +535,7 @@
           <strong style="font-size:15px;">Atividades Físicas</strong>
           <p id="actSyncStatus" style="font-size:11px; color:var(--muted); margin-top:2px;">Sincronize para listar seus treinos.</p>
         </div>
-        <button class="btn-sync" onclick="syncIntervals()">↻ Atualizar</button>
+        <button type="button" class="btn-sync" onclick="syncIntervals()">↻ Atualizar</button>
       </div>
       <div id="activitiesList"></div>
     </section>
@@ -540,9 +545,9 @@
       <div class="card">
         <div class="hero-label">Período dos Gráficos</div>
         <div class="seg-bar">
-          <button class="seg-btn active" id="seg-semana" onclick="setChartPeriod('semana')">Semana</button>
-          <button class="seg-btn" id="seg-mes" onclick="setChartPeriod('mes')">Mês</button>
-          <button class="seg-btn" id="seg-total" onclick="setChartPeriod('total')">Total</button>
+          <button type="button" class="seg-btn active" id="seg-semana" onclick="setChartPeriod('semana')">Semana</button>
+          <button type="button" class="seg-btn" id="seg-mes" onclick="setChartPeriod('mes')">Mês</button>
+          <button type="button" class="seg-btn" id="seg-total" onclick="setChartPeriod('total')">Total</button>
         </div>
 
         <div class="grid-3" style="margin-top:12px;">
@@ -584,7 +589,7 @@
           <strong style="font-size:15px;">Plano Mensal</strong>
           <p style="font-size:12px; color:var(--muted);">Toque em um dia para editar</p>
         </div>
-        <button class="text-btn" onclick="exportCSV()">Exportar CSV</button>
+        <button type="button" class="text-btn" onclick="exportCSV()">Exportar CSV</button>
       </div>
       <div id="calendarList"></div>
     </section>
@@ -596,7 +601,7 @@
         <p style="font-size:12px; color:var(--muted); margin-top:4px;">Pegue esses dados em intervals.icu → Settings → Developer Settings.</p>
         <input id="icAthleteId" class="mini-input" type="text" placeholder="Athlete ID (ex: 0 ou i123456)" />
         <input id="icApiKey" class="mini-input" type="password" placeholder="API Key do Intervals.icu" />
-        <button class="btn-primary" onclick="saveIntervalsConfig()">Salvar e Sincronizar Agora</button>
+        <button type="button" class="btn-primary" onclick="saveIntervalsConfig()">Salvar e Sincronizar Agora</button>
         <p id="icStatus" style="font-size:11px; color:var(--muted); margin-top:8px;">Status: não configurado.</p>
         <p id="lastSyncAjustes" style="font-size:11px; color:var(--muted); margin-top:4px;">Última sincronização: nunca</p>
       </div>
@@ -604,8 +609,8 @@
       <div class="card">
         <strong style="font-size:15px;">Gemini API (Próximo Mês)</strong>
         <input id="apiKeyInput" class="mini-input" type="password" placeholder="Chave AIza... (opcional)" />
-        <button class="text-btn" style="width:100%; margin-top:8px;" onclick="saveApiKey()">Salvar Chave Gemini</button>
-        <button id="generateNextBtn" class="btn-primary" onclick="generateNextMonth()">Gerar Próximo Mês</button>
+        <button type="button" class="text-btn" style="width:100%; margin-top:8px;" onclick="saveApiKey()">Salvar Chave Gemini</button>
+        <button type="button" id="generateNextBtn" class="btn-primary" onclick="generateNextMonth()">Gerar Próximo Mês</button>
         <div id="generateStatus" class="hidden" style="font-size:12px; color:var(--text); margin-top:10px; padding:10px; background:#0c0e12; border-radius:10px;"></div>
       </div>
 
@@ -614,19 +619,19 @@
         <div class="grid-2" style="margin-top:8px;">
           <div>
             <small style="font-size:11px; color:var(--muted);">Barras Fixas</small>
-            <input id="goalBarras" class="mini-input" type="number" min="1" onchange="saveGoals()" />
+            <input id="goalBarras" class="mini-input" type="number" min="1" oninput="saveGoals()" onchange="saveGoals()" />
           </div>
           <div>
             <small style="font-size:11px; color:var(--muted);">Flexões</small>
-            <input id="goalFlexoes" class="mini-input" type="number" min="1" onchange="saveGoals()" />
+            <input id="goalFlexoes" class="mini-input" type="number" min="1" oninput="saveGoals()" onchange="saveGoals()" />
           </div>
           <div>
             <small style="font-size:11px; color:var(--muted);">Corrida (km)</small>
-            <input id="goalRunKm" class="mini-input" type="number" step="0.1" min="0.5" onchange="saveGoals()" />
+            <input id="goalRunKm" class="mini-input" type="number" step="0.1" min="0.5" oninput="saveGoals()" onchange="saveGoals()" />
           </div>
           <div>
             <small style="font-size:11px; color:var(--muted);">Pace alvo (min/km)</small>
-            <input id="goalRunPace" class="mini-input" type="text" onchange="saveGoals()" placeholder="4:37" />
+            <input id="goalRunPace" class="mini-input" type="text" oninput="saveGoals()" onchange="saveGoals()" placeholder="4:37" />
           </div>
         </div>
       </div>
@@ -635,23 +640,23 @@
   </main>
 
   <nav>
-    <button class="nav-btn active" id="nav-hoje" onclick="switchTab('hoje')">
+    <button type="button" class="nav-btn active" id="nav-hoje" onclick="switchTab('hoje')">
       <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
       <span>Hoje</span>
     </button>
-    <button class="nav-btn" id="nav-atividades" onclick="switchTab('atividades')">
+    <button type="button" class="nav-btn" id="nav-atividades" onclick="switchTab('atividades')">
       <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12h4l3-9 4 18 3-9h4"/></svg>
       <span>Treinos</span>
     </button>
-    <button class="nav-btn" id="nav-evolucao" onclick="switchTab('evolucao')">
+    <button type="button" class="nav-btn" id="nav-evolucao" onclick="switchTab('evolucao')">
       <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 16V9m5 7V5m5 11v-4"/></svg>
       <span>Evolução</span>
     </button>
-    <button class="nav-btn" id="nav-calendario" onclick="switchTab('calendario')">
+    <button type="button" class="nav-btn" id="nav-calendario" onclick="switchTab('calendario')">
       <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
       <span>Mês</span>
     </button>
-    <button class="nav-btn" id="nav-ajustes" onclick="switchTab('ajustes')">
+    <button type="button" class="nav-btn" id="nav-ajustes" onclick="switchTab('ajustes')">
       <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15a3 3 0 100-6 3 3 0 000 6z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 110 4h-.09c-.658.003-1.25.396-1.51 1z"/></svg>
       <span>Ajustes</span>
     </button>
@@ -687,11 +692,6 @@
       }
     };
 
-    let state = loadState();
-    let currentMonth = state.months['2026-12'] ? '2026-12' : Object.keys(state.months)[0];
-    let currentDayIndex = 0;
-    let chartPeriod = 'semana';
-
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -702,13 +702,27 @@
         if (!parsed.goals.run_pace) parsed.goals.run_pace = '4:37';
         if (!parsed.wellness) parsed.wellness = {};
         if (!parsed.activities) parsed.activities = [];
+        if (!parsed.months || typeof parsed.months !== 'object') parsed.months = JSON.parse(JSON.stringify(DEFAULT_STATE.months));
+        if (Array.isArray(parsed.months['2026-12'])) {
+          parsed.months['2026-12'] = parsed.months['2026-12'].filter(d => Number(d.dia) >= 29);
+        }
+        if (!parsed.months['2026-12'] || parsed.months['2026-12'].length === 0) {
+          parsed.months['2026-12'] = JSON.parse(JSON.stringify(DEFAULT_STATE.months['2026-12']));
+        }
         return parsed;
-      } catch {
+      } catch (e) {
         return JSON.parse(JSON.stringify(DEFAULT_STATE));
       }
     }
 
-    function persistState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    let state = loadState();
+    let currentMonth = state.months['2026-12'] ? '2026-12' : Object.keys(state.months).sort()[0];
+    let currentDayIndex = 0;
+    let chartPeriod = 'semana';
+
+    function persistState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
 
     function gradeFromPct(pct) {
       if (pct >= 100) return 5;
@@ -719,7 +733,7 @@
     }
 
     function calcExerciseScore(done, meta) {
-      if (done === null || done === undefined) return { pct: 0, grade: null };
+      if (done === null || done === undefined || isNaN(done)) return { pct: 0, grade: null };
       const pct = meta > 0 ? Math.round((done / meta) * 100) : 100;
       return { pct, grade: gradeFromPct(pct) };
     }
@@ -738,6 +752,7 @@
     function formatLastSync(iso) {
       if (!iso) return 'Última sincronização: nunca';
       const d = new Date(iso);
+      if (isNaN(d.getTime())) return 'Última sincronização: nunca';
       const dd = String(d.getDate()).padStart(2, '0');
       const mm = String(d.getMonth() + 1).padStart(2, '0');
       const yyyy = d.getFullYear();
@@ -748,46 +763,62 @@
 
     function updateSyncLabels() {
       const txt = formatLastSync(localStorage.getItem(LAST_SYNC_KEY));
-      document.getElementById('lastSyncHoje').textContent = txt;
-      document.getElementById('lastSyncAjustes').textContent = txt;
+      const h = document.getElementById('lastSyncHoje');
+      const a = document.getElementById('lastSyncAjustes');
+      if (h) h.textContent = txt;
+      if (a) a.textContent = txt;
     }
 
     function updateHeaderGoals() {
-      document.getElementById('headerGoalsText').textContent =
-        `${state.goals.barras} barras • ${state.goals.flexoes} flexões • ${state.goals.run_km}km @ ${state.goals.run_pace}`;
+      const el = document.getElementById('headerGoalsText');
+      if (el) {
+        el.textContent = `${state.goals.barras} barras • ${state.goals.flexoes} flexões • ${state.goals.run_km}km @ ${state.goals.run_pace}`;
+      }
     }
 
     function populateMonthSelect() {
       const sel = document.getElementById('monthSelect');
+      if (!sel) return;
       const keys = Object.keys(state.months).sort();
       sel.innerHTML = keys.map(k => `<option value="${k}" ${k === currentMonth ? 'selected' : ''}>${formatMonthLabel(k)}</option>`).join('');
     }
 
-    function changeMonth(key) { currentMonth = key; currentDayIndex = 0; renderAll(); }
+    function changeMonth(key) {
+      currentMonth = key;
+      currentDayIndex = 0;
+      renderAll();
+    }
 
     function shiftDay(delta) {
-      const days = state.months[currentMonth];
+      const days = state.months[currentMonth] || [];
+      if (!days.length) return;
       currentDayIndex = Math.max(0, Math.min(days.length - 1, currentDayIndex + delta));
       renderDay();
     }
 
     function stepInput(id, delta) {
       const el = document.getElementById(id);
-      el.value = Math.max(0, (parseInt(el.value || '0', 10) || 0) + delta);
+      if (!el) return;
+      const next = Math.max(0, (parseInt(el.value || '0', 10) || 0) + delta);
+      el.value = next;
       saveDay();
     }
 
     function hitMetaBarras() {
-      document.getElementById('doneBarras').value = state.months[currentMonth][currentDayIndex].meta_barras;
+      const day = state.months[currentMonth][currentDayIndex];
+      document.getElementById('doneBarras').value = day.meta_barras;
       saveDay();
     }
+
     function hitMetaFlexoes() {
-      document.getElementById('doneFlexoes').value = state.months[currentMonth][currentDayIndex].meta_flexoes;
+      const day = state.months[currentMonth][currentDayIndex];
+      document.getElementById('doneFlexoes').value = day.meta_flexoes;
       saveDay();
     }
 
     function saveDay() {
       const day = state.months[currentMonth][currentDayIndex];
+      if (!day) return;
       const bVal = document.getElementById('doneBarras').value;
       const fVal = document.getElementById('doneFlexoes').value;
       const kmVal = document.getElementById('doneRunKm').value;
@@ -799,11 +830,12 @@
       day.run_min = minVal === '' ? null : parseInt(minVal, 10);
 
       persistState();
-      renderDay();
+      updateDayReadouts(day);
       renderCalendar();
     }
 
     function applyGradePill(el, grade) {
+      if (!el) return;
       if (grade === null) {
         el.textContent = 'Nota -';
         el.style.background = '#1f232b';
@@ -823,19 +855,7 @@
       }
     }
 
-    function renderDay() {
-      const day = state.months[currentMonth][currentDayIndex];
-      const [, m] = currentMonth.split('-');
-      document.getElementById('currentDateLabel').textContent = `${String(day.dia).padStart(2, '0')}/${m}`;
-      document.getElementById('currentFocusLabel').textContent = day.foco || 'Treino diário';
-      document.getElementById('metaBarras').textContent = day.meta_barras;
-      document.getElementById('metaFlexoes').textContent = day.meta_flexoes;
-
-      document.getElementById('doneBarras').value = day.done_barras ?? '';
-      document.getElementById('doneFlexoes').value = day.done_flexoes ?? '';
-      document.getElementById('doneRunKm').value = day.run_km ?? '';
-      document.getElementById('doneRunMin').value = day.run_min ?? '';
-
+    function updateDayReadouts(day) {
       const paceEl = document.getElementById('runPaceHint');
       if (day.run_km > 0 && day.run_min > 0) {
         const pace = day.run_min / day.run_km;
@@ -858,6 +878,24 @@
       document.getElementById('ratioFlexoes').textContent = `${day.done_flexoes ?? 0} / ${day.meta_flexoes} reps`;
       document.getElementById('barFlexoes').style.width = `${Math.min(100, sf.pct)}%`;
       applyGradePill(document.getElementById('gradeFlexoes'), sf.grade);
+    }
+
+    function renderDay() {
+      const days = state.months[currentMonth] || [];
+      if (!days.length) return;
+      const day = days[currentDayIndex] || days[0];
+      const [, m] = currentMonth.split('-');
+      document.getElementById('currentDateLabel').textContent = `${String(day.dia).padStart(2, '0')}/${m}`;
+      document.getElementById('currentFocusLabel').textContent = day.foco || 'Treino diário';
+      document.getElementById('metaBarras').textContent = day.meta_barras;
+      document.getElementById('metaFlexoes').textContent = day.meta_flexoes;
+
+      document.getElementById('doneBarras').value = day.done_barras ?? '';
+      document.getElementById('doneFlexoes').value = day.done_flexoes ?? '';
+      document.getElementById('doneRunKm').value = day.run_km ?? '';
+      document.getElementById('doneRunMin').value = day.run_min ?? '';
+
+      updateDayReadouts(day);
 
       const dateIso = getCurrentDateIso();
       const w = state.wellness[dateIso] || {};
@@ -876,14 +914,13 @@
       const actStatus = document.getElementById('actSyncStatus');
 
       if (!athleteId || !apiKey) {
-        dot.textContent = 'Configurar API';
-        status.textContent = 'Informe Athlete ID e API Key em Ajustes.';
-        actStatus.textContent = 'Configure o Intervals.icu na aba Ajustes.';
+        if (dot) dot.textContent = 'Configurar API';
+        if (status) status.textContent = 'Informe Athlete ID e API Key em Ajustes.';
+        if (actStatus) actStatus.textContent = 'Configure o Intervals.icu na aba Ajustes.';
         return;
       }
 
-      dot.textContent = 'Sincronizando...';
-      dot.style.color = '#9b7bff';
+      if (dot) { dot.textContent = 'Sincronizando...'; dot.style.color = '#9b7bff'; }
       const auth = 'Basic ' + btoa('API_KEY:' + apiKey);
 
       const today = new Date();
@@ -923,22 +960,19 @@
         renderActivities();
         updateSyncLabels();
 
-        dot.textContent = 'Sincronizado ✓';
-        dot.style.color = '#00d285';
-        status.textContent = `✓ Conectado! ${state.activities.length} treinos carregados.`;
-        status.style.color = '#00d285';
-        actStatus.textContent = `Últimos 30 dias (${state.activities.length} atividades)`;
+        if (dot) { dot.textContent = 'Sincronizado ✓'; dot.style.color = '#00d285'; }
+        if (status) { status.textContent = `✓ Conectado! ${state.activities.length} treinos carregados.`; status.style.color = '#00d285'; }
+        if (actStatus) actStatus.textContent = `Últimos 30 dias (${state.activities.length} atividades)`;
       } catch (err) {
-        dot.textContent = 'Erro na sync';
-        dot.style.color = '#ff4d67';
-        status.textContent = `Erro ao sincronizar: ${err.message}`;
-        status.style.color = '#ff4d67';
-        actStatus.textContent = `Falha: ${err.message}`;
+        if (dot) { dot.textContent = 'Erro na sync'; dot.style.color = '#ff4d67'; }
+        if (status) { status.textContent = `Erro ao sincronizar: ${err.message}`; status.style.color = '#ff4d67'; }
+        if (actStatus) actStatus.textContent = `Falha: ${err.message}`;
       }
     }
 
     function renderActivities() {
       const container = document.getElementById('activitiesList');
+      if (!container) return;
       if (!state.activities.length) {
         container.innerHTML = '<div class="card" style="text-align:center; color:var(--muted); font-size:12px;">Nenhuma atividade carregada ainda.</div>';
         return;
@@ -946,4 +980,277 @@
       container.innerHTML = state.activities.map(a => {
         const dateStr = (a.start_date_local || '').slice(0, 10).split('-').reverse().join('/');
         const mins = a.moving_time ? Math.round(a.moving_time / 60) : 0;
-        const km = a.distance ? (a.distance / 1000).toFixed(2)
+        const km = a.distance ? (a.distance / 1000).toFixed(2) + ' km' : null;
+        return `
+          <div class="act-card">
+            <div class="act-top">
+              <strong>${a.name || a.type || 'Atividade'}</strong>
+              <span>${dateStr}</span>
+            </div>
+            <div class="act-stats">
+              <span>Tipo: <b>${a.type || '—'}</b></span>
+              <span>Tempo: <b>${mins} min</b></span>
+              ${km ? `<span>Distância: <b>${km}</b></span>` : ''}
+              <span>FC Méd: <b>${a.average_heartrate ? Math.round(a.average_heartrate) + ' bpm' : '—'}</b></span>
+              <span>FC Máx: <b>${a.max_heartrate ? Math.round(a.max_heartrate) + ' bpm' : '—'}</b></span>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function saveIntervalsConfig() {
+      const id = document.getElementById('icAthleteId').value.trim();
+      const key = document.getElementById('icApiKey').value.trim();
+      if (id) localStorage.setItem(IC_ATHLETE_KEY, id);
+      else localStorage.removeItem(IC_ATHLETE_KEY);
+      if (key) localStorage.setItem(IC_API_KEY, key);
+      else localStorage.removeItem(IC_API_KEY);
+      syncIntervals();
+    }
+
+    function setChartPeriod(period) {
+      chartPeriod = period;
+      ['semana', 'mes', 'total'].forEach(p => {
+        const btn = document.getElementById(`seg-${p}`);
+        if (btn) btn.classList.toggle('active', p === period);
+      });
+      renderStats();
+    }
+
+    function getSeriesByPeriod() {
+      const allKeys = Object.keys(state.months).sort();
+      const allEntries = [];
+      allKeys.forEach(mk => {
+        (state.months[mk] || []).forEach(d => {
+          allEntries.push({
+            run_km: Number(d.run_km || 0),
+            barras: Number(d.done_barras || 0),
+            flexoes: Number(d.done_flexoes || 0)
+          });
+        });
+      });
+
+      if (chartPeriod === 'semana') {
+        const currentDays = state.months[currentMonth] || [];
+        const weeks = {};
+        currentDays.forEach(d => {
+          const w = Math.ceil(d.dia / 7);
+          const key = `S${w}`;
+          if (!weeks[key]) weeks[key] = { label: key, run_km: 0, barras: 0, flexoes: 0 };
+          weeks[key].run_km += Number(d.run_km || 0);
+          weeks[key].barras += Number(d.done_barras || 0);
+          weeks[key].flexoes += Number(d.done_flexoes || 0);
+        });
+        return Object.values(weeks);
+      }
+
+      if (chartPeriod === 'mes') {
+        return allKeys.map(mk => {
+          const days = state.months[mk] || [];
+          return {
+            label: formatMonthLabel(mk).slice(0, 3),
+            run_km: days.reduce((s, d) => s + Number(d.run_km || 0), 0),
+            barras: days.reduce((s, d) => s + Number(d.done_barras || 0), 0),
+            flexoes: days.reduce((s, d) => s + Number(d.done_flexoes || 0), 0)
+          };
+        });
+      }
+
+      return [{
+        label: 'Total',
+        run_km: allEntries.reduce((s, e) => s + e.run_km, 0),
+        barras: allEntries.reduce((s, e) => s + e.barras, 0),
+        flexoes: allEntries.reduce((s, e) => s + e.flexoes, 0)
+      }];
+    }
+
+    function renderSimpleBarChart(containerId, items, key, color, isDecimal) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      const maxVal = Math.max(1, ...items.map(i => i[key] || 0));
+      el.innerHTML = items.map(i => {
+        const val = i[key] || 0;
+        const h = Math.round((val / maxVal) * 86);
+        const labelVal = isDecimal ? val.toFixed(1) : val;
+        return `
+          <div class="bar-col">
+            <span class="bar-val">${val > 0 ? labelVal : ''}</span>
+            <div class="bar-done" style="height:${h}px; background:${color}"></div>
+            <span class="bar-day">${i.label}</span>
+          </div>`;
+      }).join('');
+    }
+
+    function renderStats() {
+      const allKeys = Object.keys(state.months).sort();
+      let tKm = 0, tB = 0, tF = 0;
+      allKeys.forEach(mk => {
+        (state.months[mk] || []).forEach(d => {
+          tKm += Number(d.run_km || 0);
+          tB += Number(d.done_barras || 0);
+          tF += Number(d.done_flexoes || 0);
+        });
+      });
+      document.getElementById('totRunKm').textContent = tKm.toFixed(1);
+      document.getElementById('totBarras').textContent = tB;
+      document.getElementById('totFlexoes').textContent = tF;
+
+      const series = getSeriesByPeriod();
+      renderSimpleBarChart('chartCorrida', series, 'run_km', '#00d285', true);
+      renderSimpleBarChart('chartBarras', series, 'barras', '#21c4f3', false);
+      renderSimpleBarChart('chartFlexoes', series, 'flexoes', '#ff8c3a', false);
+    }
+
+    function renderCalendar() {
+      const container = document.getElementById('calendarList');
+      if (!container) return;
+      const days = state.months[currentMonth] || [];
+      container.innerHTML = days.map((d, idx) => {
+        const sb = calcExerciseScore(d.done_barras, d.meta_barras);
+        const sf = calcExerciseScore(d.done_flexoes, d.meta_flexoes);
+        const bBadge = sb.grade === null ? '<span class="badge">B: -</span>' : `<span class="badge ${sb.grade >= 4 ? 'good' : 'warn'}">B: ${sb.grade}/5</span>`;
+        const fBadge = sf.grade === null ? '<span class="badge">F: -</span>' : `<span class="badge ${sf.grade >= 4 ? 'good' : 'warn'}">F: ${sf.grade}/5</span>`;
+        const runTxt = d.run_km ? ` • ${d.run_km} km` : '';
+        return `
+          <button type="button" class="list-item" onclick="openDay(${idx})">
+            <div>
+              <strong>Dia ${String(d.dia).padStart(2, '0')} • ${d.foco}</strong>
+              <p>${d.meta_barras} barras • ${d.meta_flexoes} flexões${runTxt}</p>
+            </div>
+            <div style="display:flex; gap:4px;">${bBadge}${fBadge}</div>
+          </button>`;
+      }).join('');
+    }
+
+    function openDay(idx) {
+      currentDayIndex = idx;
+      switchTab('hoje');
+      renderDay();
+    }
+
+    function switchTab(tab) {
+      ['hoje', 'atividades', 'evolucao', 'calendario', 'ajustes'].forEach(t => {
+        const sec = document.getElementById(`tab-${t}`);
+        const nav = document.getElementById(`nav-${t}`);
+        if (sec) sec.classList.toggle('hidden', t !== tab);
+        if (nav) nav.classList.toggle('active', t === tab);
+      });
+      if (tab === 'evolucao') renderStats();
+      if (tab === 'atividades') renderActivities();
+    }
+
+    function saveApiKey() {
+      const key = document.getElementById('apiKeyInput').value.trim();
+      if (key) localStorage.setItem(API_KEY_STORAGE, key);
+      else localStorage.removeItem(API_KEY_STORAGE);
+    }
+
+    function saveGoals() {
+      state.goals.barras = Math.max(1, parseInt(document.getElementById('goalBarras').value || '20', 10));
+      state.goals.flexoes = Math.max(1, parseInt(document.getElementById('goalFlexoes').value || '70', 10));
+      state.goals.run_km = Math.max(0.5, parseFloat(document.getElementById('goalRunKm').value || '4'));
+      state.goals.run_pace = (document.getElementById('goalRunPace').value || '4:37').trim();
+      persistState();
+      updateHeaderGoals();
+      renderDay();
+    }
+
+    function getNextMonthInfo(monthKey) {
+      const [y, m] = monthKey.split('-').map(Number);
+      const nextY = m === 12 ? y + 1 : y;
+      const nextM = m === 12 ? 1 : m + 1;
+      return { key: `${nextY}-${String(nextM).padStart(2, '0')}`, daysInMonth: new Date(nextY, nextM, 0).getDate() };
+    }
+
+    function generateFallbackMonth(days, daysInMonth) {
+      let bC = 0, bG = 0, fC = 0, fG = 0;
+      days.forEach(d => {
+        const sb = calcExerciseScore(d.done_barras, d.meta_barras);
+        if (sb.grade !== null) { bC++; bG += sb.grade; }
+        const sf = calcExerciseScore(d.done_flexoes, d.meta_flexoes);
+        if (sf.grade !== null) { fC++; fG += sf.grade; }
+      });
+      const avgB = bC ? bG / bC : 4;
+      const avgF = fC ? fG / fC : 4;
+      const stepB = avgB >= 4.5 ? 1 : 0;
+      const stepF = avgF >= 4.5 ? 3 : (avgF >= 3.5 ? 2 : 0);
+      const lastB = days.length ? days[days.length - 1].meta_barras : 4;
+      const lastF = days.length ? days[days.length - 1].meta_flexoes : 18;
+      const baseB = Math.min(state.goals.barras, lastB + stepB);
+      const baseF = Math.min(state.goals.flexoes, lastF + stepF);
+
+      return Array.from({ length: daysInMonth }, (_, i) => {
+        const d = i + 1;
+        const isLight = d % 7 === 0 || d % 7 === 4;
+        return {
+          dia: d,
+          meta_barras: isLight ? Math.max(2, baseB - 2) : baseB,
+          meta_flexoes: isLight ? Math.max(10, Math.round(baseF * 0.6)) : baseF,
+          foco: isLight ? 'Recuperação ativa' : 'Progressão mensal',
+          done_barras: null, done_flexoes: null, run_km: null, run_min: null
+        };
+      });
+    }
+
+    function generateNextMonth() {
+      const statusEl = document.getElementById('generateStatus');
+      statusEl.classList.remove('hidden');
+      const { key: nextKey, daysInMonth } = getNextMonthInfo(currentMonth);
+      state.months[nextKey] = generateFallbackMonth(state.months[currentMonth], daysInMonth);
+      persistState();
+      currentMonth = nextKey;
+      currentDayIndex = 0;
+      populateMonthSelect();
+      renderAll();
+      statusEl.textContent = `✓ ${formatMonthLabel(nextKey)} gerado com progressões independentes para barras e flexões!`;
+    }
+
+    function exportCSV() {
+      const days = state.months[currentMonth] || [];
+      const header = 'dia,meta_barras,feito_barras,meta_flexoes,feito_flexoes,corrida_km,corrida_min,foco\n';
+      const rows = days.map(d => `${d.dia},${d.meta_barras},${d.done_barras ?? ''},${d.meta_flexoes},${d.done_flexoes ?? ''},${d.run_km ?? ''},${d.run_min ?? ''},"${d.foco}"`).join('\n');
+      const blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `runiery_${currentMonth}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function renderAll() {
+      try {
+        document.getElementById('goalBarras').value = state.goals.barras;
+        document.getElementById('goalFlexoes').value = state.goals.flexoes;
+        document.getElementById('goalRunKm').value = state.goals.run_km;
+        document.getElementById('goalRunPace').value = state.goals.run_pace;
+        updateHeaderGoals();
+
+        const savedId = localStorage.getItem(IC_ATHLETE_KEY);
+        const savedKey = localStorage.getItem(IC_API_KEY);
+        if (savedId) document.getElementById('icAthleteId').value = savedId;
+        if (savedKey) document.getElementById('icApiKey').value = savedKey;
+        const gKey = localStorage.getItem(API_KEY_STORAGE);
+        if (gKey) document.getElementById('apiKeyInput').value = gKey;
+
+        renderDay();
+        renderCalendar();
+        renderActivities();
+        updateSyncLabels();
+      } catch (err) {
+        console.error('Erro ao renderizar:', err);
+      }
+    }
+
+    try {
+      populateMonthSelect();
+      renderAll();
+      if (localStorage.getItem(IC_ATHLETE_KEY) && localStorage.getItem(IC_API_KEY)) {
+        syncIntervals();
+      }
+    } catch (err) {
+      console.error('Erro na inicialização:', err);
+    }
+  </script>
+</body>
+</html>
