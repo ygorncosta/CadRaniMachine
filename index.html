@@ -73,11 +73,11 @@
       text-shadow: 0 0 18px rgba(33, 196, 243, 0.25);
     }
     .brand-sub {
-      font-size: 10px;
+      font-size: 9.5px;
       color: var(--muted);
       font-weight: 600;
       margin-top: 3px;
-      letter-spacing: 0.2px;
+      letter-spacing: 0.1px;
       white-space: nowrap;
     }
 
@@ -398,7 +398,7 @@
       </svg>
       <div class="brand-text">
         <h1><span class="logo-run">RUN</span><span class="logo-iery">iery</span></h1>
-        <span class="brand-sub">Meta anual: 20 barras • 70 flexões</span>
+        <span id="headerGoalsText" class="brand-sub">20 barras • 70 flexões • 4km @ 4:37</span>
       </div>
     </div>
     <select id="monthSelect" class="month-select" onchange="changeMonth(this.value)"></select>
@@ -477,16 +477,16 @@
       <div class="metric-card">
         <div class="metric-head">
           <div class="metric-title"><span class="dot" style="background:var(--accent);"></span>Corrida do Dia</div>
-          <div class="metric-meta" id="runPaceHint">Pace: —</div>
+          <div class="metric-meta" id="runPaceHint">Meta: 4km @ 4:37</div>
         </div>
         <div class="grid-2">
           <div>
             <small style="font-size:11px; color:var(--muted);">Distância (km)</small>
-            <input id="doneRunKm" class="mini-input" type="number" step="0.1" min="0" inputmode="decimal" onchange="saveDay()" placeholder="Ex: 5.0" />
+            <input id="doneRunKm" class="mini-input" type="number" step="0.1" min="0" inputmode="decimal" onchange="saveDay()" placeholder="Ex: 4.0" />
           </div>
           <div>
             <small style="font-size:11px; color:var(--muted);">Tempo (min)</small>
-            <input id="doneRunMin" class="mini-input" type="number" min="0" inputmode="numeric" onchange="saveDay()" placeholder="Ex: 28" />
+            <input id="doneRunMin" class="mini-input" type="number" min="0" inputmode="numeric" onchange="saveDay()" placeholder="Ex: 18" />
           </div>
         </div>
       </div>
@@ -620,6 +620,14 @@
             <small style="font-size:11px; color:var(--muted);">Flexões</small>
             <input id="goalFlexoes" class="mini-input" type="number" min="1" onchange="saveGoals()" />
           </div>
+          <div>
+            <small style="font-size:11px; color:var(--muted);">Corrida (km)</small>
+            <input id="goalRunKm" class="mini-input" type="number" step="0.1" min="0.5" onchange="saveGoals()" />
+          </div>
+          <div>
+            <small style="font-size:11px; color:var(--muted);">Pace alvo (min/km)</small>
+            <input id="goalRunPace" class="mini-input" type="text" onchange="saveGoals()" placeholder="4:37" />
+          </div>
         </div>
       </div>
     </section>
@@ -657,7 +665,7 @@
     const LAST_SYNC_KEY = 'runiery_last_sync';
 
     const DEFAULT_STATE = {
-      goals: { barras: 20, flexoes: 70 },
+      goals: { barras: 20, flexoes: 70, run_km: 4, run_pace: '4:37' },
       wellness: {},
       activities: [],
       months: {
@@ -689,6 +697,9 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
         const parsed = JSON.parse(raw);
+        if (!parsed.goals) parsed.goals = { barras: 20, flexoes: 70, run_km: 4, run_pace: '4:37' };
+        if (!parsed.goals.run_km) parsed.goals.run_km = 4;
+        if (!parsed.goals.run_pace) parsed.goals.run_pace = '4:37';
         if (!parsed.wellness) parsed.wellness = {};
         if (!parsed.activities) parsed.activities = [];
         return parsed;
@@ -739,6 +750,11 @@
       const txt = formatLastSync(localStorage.getItem(LAST_SYNC_KEY));
       document.getElementById('lastSyncHoje').textContent = txt;
       document.getElementById('lastSyncAjustes').textContent = txt;
+    }
+
+    function updateHeaderGoals() {
+      document.getElementById('headerGoalsText').textContent =
+        `${state.goals.barras} barras • ${state.goals.flexoes} flexões • ${state.goals.run_km}km @ ${state.goals.run_pace}`;
     }
 
     function populateMonthSelect() {
@@ -827,7 +843,7 @@
         const ps = Math.round((pace - pm) * 60);
         paceEl.textContent = `Pace: ${pm}:${String(ps).padStart(2, '0')}/km`;
       } else {
-        paceEl.textContent = 'Pace: —';
+        paceEl.textContent = `Meta: ${state.goals.run_km}km @ ${state.goals.run_pace}`;
       }
 
       const sb = calcExerciseScore(day.done_barras, day.meta_barras);
@@ -930,254 +946,4 @@
       container.innerHTML = state.activities.map(a => {
         const dateStr = (a.start_date_local || '').slice(0, 10).split('-').reverse().join('/');
         const mins = a.moving_time ? Math.round(a.moving_time / 60) : 0;
-        const km = a.distance ? (a.distance / 1000).toFixed(2) + ' km' : null;
-        return `
-          <div class="act-card">
-            <div class="act-top">
-              <strong>${a.name || a.type || 'Atividade'}</strong>
-              <span>${dateStr}</span>
-            </div>
-            <div class="act-stats">
-              <span>Tipo: <b>${a.type || '—'}</b></span>
-              <span>Tempo: <b>${mins} min</b></span>
-              ${km ? `<span>Distância: <b>${km}</b></span>` : ''}
-              <span>FC Méd: <b>${a.average_heartrate ? Math.round(a.average_heartrate) + ' bpm' : '—'}</b></span>
-              <span>FC Máx: <b>${a.max_heartrate ? Math.round(a.max_heartrate) + ' bpm' : '—'}</b></span>
-            </div>
-          </div>`;
-      }).join('');
-    }
-
-    function saveIntervalsConfig() {
-      const id = document.getElementById('icAthleteId').value.trim();
-      const key = document.getElementById('icApiKey').value.trim();
-      if (id) localStorage.setItem(IC_ATHLETE_KEY, id);
-      else localStorage.removeItem(IC_ATHLETE_KEY);
-      if (key) localStorage.setItem(IC_API_KEY, key);
-      else localStorage.removeItem(IC_API_KEY);
-      syncIntervals();
-    }
-
-    function setChartPeriod(period) {
-      chartPeriod = period;
-      ['semana', 'mes', 'total'].forEach(p => {
-        document.getElementById(`seg-${p}`).classList.toggle('active', p === period);
-      });
-      renderStats();
-    }
-
-    function getSeriesByPeriod() {
-      const allKeys = Object.keys(state.months).sort();
-      const allEntries = [];
-      allKeys.forEach(mk => {
-        (state.months[mk] || []).forEach(d => {
-          allEntries.push({
-            date: `${mk}-${String(d.dia).padStart(2, '0')}`,
-            month: mk,
-            dia: d.dia,
-            run_km: Number(d.run_km || 0),
-            barras: Number(d.done_barras || 0),
-            flexoes: Number(d.done_flexoes || 0)
-          });
-        });
-      });
-
-      if (chartPeriod === 'semana') {
-        const currentDays = state.months[currentMonth] || [];
-        const weeks = {};
-        currentDays.forEach(d => {
-          const w = Math.ceil(d.dia / 7);
-          const key = `S${w}`;
-          if (!weeks[key]) weeks[key] = { label: key, run_km: 0, barras: 0, flexoes: 0 };
-          weeks[key].run_km += Number(d.run_km || 0);
-          weeks[key].barras += Number(d.done_barras || 0);
-          weeks[key].flexoes += Number(d.done_flexoes || 0);
-        });
-        return Object.values(weeks);
-      }
-
-      if (chartPeriod === 'mes') {
-        return allKeys.map(mk => {
-          const days = state.months[mk] || [];
-          return {
-            label: formatMonthLabel(mk).slice(0, 3),
-            run_km: days.reduce((s, d) => s + Number(d.run_km || 0), 0),
-            barras: days.reduce((s, d) => s + Number(d.done_barras || 0), 0),
-            flexoes: days.reduce((s, d) => s + Number(d.done_flexoes || 0), 0)
-          };
-        });
-      }
-
-      return [{
-        label: 'Total',
-        run_km: allEntries.reduce((s, e) => s + e.run_km, 0),
-        barras: allEntries.reduce((s, e) => s + e.barras, 0),
-        flexoes: allEntries.reduce((s, e) => s + e.flexoes, 0)
-      }];
-    }
-
-    function renderSimpleBarChart(containerId, items, key, color, isDecimal) {
-      const el = document.getElementById(containerId);
-      const maxVal = Math.max(1, ...items.map(i => i[key] || 0));
-      el.innerHTML = items.map(i => {
-        const val = i[key] || 0;
-        const h = Math.round((val / maxVal) * 86);
-        const labelVal = isDecimal ? val.toFixed(1) : val;
-        return `
-          <div class="bar-col">
-            <span class="bar-val">${val > 0 ? labelVal : ''}</span>
-            <div class="bar-done" style="height:${h}px; background:${color}"></div>
-            <span class="bar-day">${i.label}</span>
-          </div>`;
-      }).join('');
-    }
-
-    function renderStats() {
-      const allKeys = Object.keys(state.months).sort();
-      let tKm = 0, tB = 0, tF = 0;
-      allKeys.forEach(mk => {
-        (state.months[mk] || []).forEach(d => {
-          tKm += Number(d.run_km || 0);
-          tB += Number(d.done_barras || 0);
-          tF += Number(d.done_flexoes || 0);
-        });
-      });
-      document.getElementById('totRunKm').textContent = tKm.toFixed(1);
-      document.getElementById('totBarras').textContent = tB;
-      document.getElementById('totFlexoes').textContent = tF;
-
-      const series = getSeriesByPeriod();
-      renderSimpleBarChart('chartCorrida', series, 'run_km', '#00d285', true);
-      renderSimpleBarChart('chartBarras', series, 'barras', '#21c4f3', false);
-      renderSimpleBarChart('chartFlexoes', series, 'flexoes', '#ff8c3a', false);
-    }
-
-    function renderCalendar() {
-      const days = state.months[currentMonth];
-      document.getElementById('calendarList').innerHTML = days.map((d, idx) => {
-        const sb = calcExerciseScore(d.done_barras, d.meta_barras);
-        const sf = calcExerciseScore(d.done_flexoes, d.meta_flexoes);
-        const bBadge = sb.grade === null ? '<span class="badge">B: -</span>' : `<span class="badge ${sb.grade >= 4 ? 'good' : 'warn'}">B: ${sb.grade}/5</span>`;
-        const fBadge = sf.grade === null ? '<span class="badge">F: -</span>' : `<span class="badge ${sf.grade >= 4 ? 'good' : 'warn'}">F: ${sf.grade}/5</span>`;
-        const runTxt = d.run_km ? ` • ${d.run_km} km` : '';
-        return `
-          <button class="list-item" onclick="openDay(${idx})">
-            <div>
-              <strong>Dia ${String(d.dia).padStart(2, '0')} • ${d.foco}</strong>
-              <p>${d.meta_barras} barras • ${d.meta_flexoes} flexões${runTxt}</p>
-            </div>
-            <div style="display:flex; gap:4px;">${bBadge}${fBadge}</div>
-          </button>`;
-      }).join('');
-    }
-
-    function openDay(idx) { currentDayIndex = idx; switchTab('hoje'); renderDay(); }
-
-    function switchTab(tab) {
-      ['hoje', 'atividades', 'evolucao', 'calendario', 'ajustes'].forEach(t => {
-        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
-        document.getElementById(`nav-${t}`).classList.toggle('active', t === tab);
-      });
-      if (tab === 'evolucao') renderStats();
-      if (tab === 'atividades') renderActivities();
-    }
-
-    function saveApiKey() {
-      const key = document.getElementById('apiKeyInput').value.trim();
-      if (key) localStorage.setItem(API_KEY_STORAGE, key);
-      else localStorage.removeItem(API_KEY_STORAGE);
-    }
-
-    function saveGoals() {
-      state.goals.barras = Math.max(1, parseInt(document.getElementById('goalBarras').value || '20', 10));
-      state.goals.flexoes = Math.max(1, parseInt(document.getElementById('goalFlexoes').value || '70', 10));
-      persistState();
-    }
-
-    function getNextMonthInfo(monthKey) {
-      const [y, m] = monthKey.split('-').map(Number);
-      const nextY = m === 12 ? y + 1 : y;
-      const nextM = m === 12 ? 1 : m + 1;
-      return { key: `${nextY}-${String(nextM).padStart(2, '0')}`, daysInMonth: new Date(nextY, nextM, 0).getDate() };
-    }
-
-    function generateFallbackMonth(days, daysInMonth) {
-      let bC = 0, bG = 0, fC = 0, fG = 0;
-      days.forEach(d => {
-        const sb = calcExerciseScore(d.done_barras, d.meta_barras);
-        if (sb.grade !== null) { bC++; bG += sb.grade; }
-        const sf = calcExerciseScore(d.done_flexoes, d.meta_flexoes);
-        if (sf.grade !== null) { fC++; fG += sf.grade; }
-      });
-      const avgB = bC ? bG / bC : 4;
-      const avgF = fC ? fG / fC : 4;
-      const stepB = avgB >= 4.5 ? 1 : 0;
-      const stepF = avgF >= 4.5 ? 3 : (avgF >= 3.5 ? 2 : 0);
-      const lastB = days.length ? days[days.length - 1].meta_barras : 4;
-      const lastF = days.length ? days[days.length - 1].meta_flexoes : 18;
-      const baseB = Math.min(state.goals.barras, lastB + stepB);
-      const baseF = Math.min(state.goals.flexoes, lastF + stepF);
-
-      return Array.from({ length: daysInMonth }, (_, i) => {
-        const d = i + 1;
-        const isLight = d % 7 === 0 || d % 7 === 4;
-        return {
-          dia: d,
-          meta_barras: isLight ? Math.max(2, baseB - 2) : baseB,
-          meta_flexoes: isLight ? Math.max(10, Math.round(baseF * 0.6)) : baseF,
-          foco: isLight ? 'Recuperação ativa' : 'Progressão mensal',
-          done_barras: null, done_flexoes: null, run_km: null, run_min: null
-        };
-      });
-    }
-
-    function generateNextMonth() {
-      const statusEl = document.getElementById('generateStatus');
-      statusEl.classList.remove('hidden');
-      const { key: nextKey, daysInMonth } = getNextMonthInfo(currentMonth);
-      state.months[nextKey] = generateFallbackMonth(state.months[currentMonth], daysInMonth);
-      persistState();
-      currentMonth = nextKey;
-      currentDayIndex = 0;
-      populateMonthSelect();
-      renderAll();
-      statusEl.textContent = `✓ ${formatMonthLabel(nextKey)} gerado com progressões independentes para barras e flexões!`;
-    }
-
-    function exportCSV() {
-      const days = state.months[currentMonth];
-      const header = 'dia,meta_barras,feito_barras,meta_flexoes,feito_flexoes,corrida_km,corrida_min,foco\n';
-      const rows = days.map(d => `${d.dia},${d.meta_barras},${d.done_barras ?? ''},${d.meta_flexoes},${d.done_flexoes ?? ''},${d.run_km ?? ''},${d.run_min ?? ''},"${d.foco}"`).join('\n');
-      const blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `runiery_${currentMonth}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function renderAll() {
-      document.getElementById('goalBarras').value = state.goals.barras;
-      document.getElementById('goalFlexoes').value = state.goals.flexoes;
-      const savedId = localStorage.getItem(IC_ATHLETE_KEY);
-      const savedKey = localStorage.getItem(IC_API_KEY);
-      if (savedId) document.getElementById('icAthleteId').value = savedId;
-      if (savedKey) document.getElementById('icApiKey').value = savedKey;
-      const gKey = localStorage.getItem(API_KEY_STORAGE);
-      if (gKey) document.getElementById('apiKeyInput').value = gKey;
-
-      renderDay();
-      renderCalendar();
-      renderActivities();
-      updateSyncLabels();
-    }
-
-    populateMonthSelect();
-    renderAll();
-    if (localStorage.getItem(IC_ATHLETE_KEY) && localStorage.getItem(IC_API_KEY)) {
-      syncIntervals();
-    }
-  </script>
-</body>
-</html>
+        const km = a.distance ? (a.distance / 1000).toFixed(2)
