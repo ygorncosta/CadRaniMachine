@@ -908,7 +908,6 @@
     let currentDayIndex = 0;
     let chartPeriod = 'semana';
 
-    // Seleciona automaticamente o dia de hoje se existir no mês atual
     (function selectTodayIfPresent() {
       const now = new Date();
       const mk = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
@@ -1072,7 +1071,6 @@
       if (slider) slider.value = bc;
       if (bcLbl) bcLbl.textContent = `${bc}/100`;
 
-      // Linhas de base (média dos seus registros no Intervals.icu)
       const allW = Object.values(state.wellness || {});
       const hrvVals = allW.map(x => Number(x.hrv)).filter(v => v > 0);
       const avgHrv = hrvVals.length ? hrvVals.reduce((a, b) => a + b, 0) / hrvVals.length : null;
@@ -1080,7 +1078,6 @@
       const rhrVals = allW.map(x => Number(x.restingHR)).filter(v => v > 0);
       const avgRhr = rhrVals.length ? rhrVals.reduce((a, b) => a + b, 0) / rhrVals.length : null;
 
-      // 1. Sono (peso 25%)
       const sleepTxt = w.sleepSecs ? formatHoursMin(w.sleepSecs) : '—';
       document.getElementById('trioSleepVal').textContent = sleepTxt;
       const sSt = document.getElementById('trioSleepSt');
@@ -1100,7 +1097,6 @@
       }
       document.getElementById('trioSleepSub').textContent = w.sleepScore ? `nota ${w.sleepScore}` : 'nota —';
 
-      // 2. VFC / HRV (peso 25%)
       document.getElementById('trioHrvVal').textContent = w.hrv ? `${Math.round(w.hrv)} ms` : '—';
       const hSt = document.getElementById('trioHrvSt');
       let hrvScoreVal = null;
@@ -1115,12 +1111,11 @@
       }
       document.getElementById('trioHrvSub').textContent = avgHrv ? `base ${avgHrv.toFixed(1)} ms` : 'base —';
 
-      // 3. FC de Repouso / FCR (peso 15%)
       document.getElementById('trioRhrVal').textContent = w.restingHR ? `${Math.round(w.restingHR)} bpm` : '—';
       const rhrSt = document.getElementById('trioRhrSt');
       let rhrScoreVal = null;
       if (w.restingHR && avgRhr) {
-        const diff = w.restingHR - avgRhr; // negativo = mais descansado, positivo = fadiga
+        const diff = w.restingHR - avgRhr;
         rhrScoreVal = clamp(Math.round(80 - diff * 6), 25, 100);
         if (diff <= -2) { rhrSt.textContent = 'ótima'; rhrSt.style.color = '#00d285'; }
         else if (diff <= 2.5) { rhrSt.textContent = 'normal'; rhrSt.style.color = '#21c4f3'; }
@@ -1130,7 +1125,6 @@
       }
       document.getElementById('trioRhrSub').textContent = avgRhr ? `base ${avgRhr.toFixed(0)} bpm` : 'base —';
 
-      // 4. Carga / Fadiga ATL (peso 15%)
       const hasAtl = w.atl !== null && w.atl !== undefined;
       document.getElementById('trioLoadVal').textContent = hasAtl ? `${Number(w.atl).toFixed(1)}` : '—';
       const lSt = document.getElementById('trioLoadSt');
@@ -1145,7 +1139,6 @@
         lSt.textContent = '—'; lSt.style.color = '#8b93a5';
       }
 
-      // 5. Cálculo Inteligente Ponderado
       const components = [{ value: bc, weight: 0.20 }];
       if (sleepScoreVal !== null) components.push({ value: sleepScoreVal, weight: 0.25 });
       if (hrvScoreVal !== null) components.push({ value: hrvScoreVal, weight: 0.25 });
@@ -1472,7 +1465,6 @@ Responda APENAS JSON válido no formato:
         const actList = await aResp.json();
         state.activities = actList.sort((a, b) => (b.start_date_local || b.start_date || '').localeCompare(a.start_date_local || a.start_date || ''));
 
-        // Importa automaticamente todas as corridas para os dias correspondentes
         importRunsFromActivities();
 
         localStorage.setItem(LAST_SYNC_KEY, new Date().toISOString());
