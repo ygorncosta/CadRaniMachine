@@ -190,6 +190,19 @@
       font-weight: 800;
       cursor: pointer;
     }
+    .btn-purple {
+      width: 100%;
+      margin-top: 10px;
+      border: none;
+      border-radius: 14px;
+      padding: 12px;
+      background: rgba(155, 123, 255, 0.2);
+      color: var(--purple);
+      border: 1px solid rgba(155, 123, 255, 0.35);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
     .btn-sync {
       border: none;
       border-radius: 10px;
@@ -200,7 +213,19 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .btn-primary:active, .step-btn:active, .date-btn:active, .btn-sync:active, .seg-btn:active { transform: scale(0.96); }
+    .btn-primary:active, .btn-purple:active, .step-btn:active, .date-btn:active, .btn-sync:active, .seg-btn:active { transform: scale(0.96); }
+
+    .ai-note {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #0c0e12;
+      border: 1px solid #262b36;
+      border-radius: 12px;
+      font-size: 11.5px;
+      color: #c8d0df;
+      line-height: 1.4;
+    }
 
     .metric-card {
       background: var(--surface);
@@ -451,6 +476,10 @@
             <div id="gradeFlexoes" class="grade-pill" style="background:#1f232b; color:#8b93a5;">Nota -</div>
           </div>
         </div>
+        <button type="button" class="btn-purple" id="recalcTodayBtn" onclick="recalculateRemainingDays()">
+          ✦ Recalcular metas restantes com Gemini
+        </button>
+        <div id="aiFeedbackHoje" class="ai-note hidden"></div>
       </div>
 
       <!-- BARRAS INDEPENDENTE -->
@@ -618,6 +647,17 @@
     <!-- ABA 5: AJUSTES -->
     <section id="tab-ajustes" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
       <div class="card">
+        <strong style="font-size:15px;">Gemini API (Recálculo Automático)</strong>
+        <p style="font-size:12px; color:var(--muted); margin-top:4px;">Cole sua chave do Google AI Studio (AIza...). O app analisa o que você cumpriu e ajusta as metas: sobe, estagna ou reduz.</p>
+        <input id="apiKeyInput" class="mini-input" type="password" placeholder="Chave AIza... (Google AI Studio)" />
+        <button type="button" class="text-btn" style="width:100%; margin-top:8px;" onclick="saveApiKey()">Salvar Chave Gemini</button>
+        <p id="geminiKeyStatus" style="font-size:11px; color:var(--muted); margin-top:6px;">Status: não configurada (usando modo local).</p>
+        <button type="button" class="btn-purple" onclick="recalculateRemainingDays()">✦ Recalcular Dias Restantes do Mês</button>
+        <button type="button" id="generateNextBtn" class="btn-primary" onclick="generateNextMonth()">Gerar Próximo Mês com Gemini</button>
+        <div id="generateStatus" class="ai-note hidden"></div>
+      </div>
+
+      <div class="card">
         <strong style="font-size:15px;">Integração Intervals.icu (Zepp)</strong>
         <p style="font-size:12px; color:var(--muted); margin-top:4px;">Pegue esses dados em intervals.icu → Settings → Developer Settings.</p>
         <input id="icAthleteId" class="mini-input" type="text" placeholder="Athlete ID (ex: 0 ou i123456)" />
@@ -625,14 +665,6 @@
         <button type="button" class="btn-primary" onclick="saveIntervalsConfig()">Salvar e Sincronizar Agora</button>
         <p id="icStatus" style="font-size:11px; color:var(--muted); margin-top:8px;">Status: não configurado.</p>
         <p id="lastSyncAjustes" style="font-size:11px; color:var(--muted); margin-top:4px;">Última sincronização: nunca</p>
-      </div>
-
-      <div class="card">
-        <strong style="font-size:15px;">Gemini API (Próximo Mês)</strong>
-        <input id="apiKeyInput" class="mini-input" type="password" placeholder="Chave AIza... (opcional)" />
-        <button type="button" class="text-btn" style="width:100%; margin-top:8px;" onclick="saveApiKey()">Salvar Chave Gemini</button>
-        <button type="button" id="generateNextBtn" class="btn-primary" onclick="generateNextMonth()">Gerar Próximo Mês</button>
-        <div id="generateStatus" class="hidden" style="font-size:12px; color:var(--text); margin-top:10px; padding:10px; background:#0c0e12; border-radius:10px;"></div>
       </div>
 
       <div class="card">
@@ -694,6 +726,7 @@
       goals: { barras: 20, flexoes: 70, run_km: 4, run_pace: '4:37' },
       wellness: {},
       activities: [],
+      lastAiNote: '',
       months: {
         '2026-12': [
           { dia: 29, meta_barras: 3, meta_flexoes: 16, foco: 'Consistência de base', done_barras: null, done_flexoes: null, run_km: null, run_min: null },
@@ -795,6 +828,28 @@
       if (el) {
         el.textContent = `${state.goals.barras} barras • ${state.goals.flexoes} flexões • ${state.goals.run_km}km @ ${state.goals.run_pace}`;
       }
+    }
+
+    function updateGeminiStatus() {
+      const key = localStorage.getItem(API_KEY_STORAGE);
+      const el = document.getElementById('geminiKeyStatus');
+      if (!el) return;
+      if (key) {
+        el.textContent = 'Status: chave Gemini salva e pronta ✓';
+        el.style.color = '#00d285';
+      } else {
+        el.textContent = 'Status: não configurada (usando cálculo local).';
+        el.style.color = '#8b93a5';
+      }
+    }
+
+    function showAiNote(text) {
+      state.lastAiNote = text;
+      persistState();
+      const h = document.getElementById('aiFeedbackHoje');
+      const g = document.getElementById('generateStatus');
+      if (h) { h.textContent = text; h.classList.remove('hidden'); }
+      if (g) { g.textContent = text; g.classList.remove('hidden'); }
     }
 
     function populateMonthSelect() {
@@ -925,6 +980,133 @@
       document.getElementById('bioVo2').textContent = w.vo2max ?? '—';
       document.getElementById('bioRhr').textContent = w.restingHR ? `${w.restingHR}` : '—';
       document.getElementById('bioSleepHr').textContent = w.sleepHR ? `${w.sleepHR}` : '—';
+
+      if (state.lastAiNote) {
+        const h = document.getElementById('aiFeedbackHoje');
+        if (h) { h.textContent = state.lastAiNote; h.classList.remove('hidden'); }
+      }
+    }
+
+    async function callGemini(promptText) {
+      const apiKey = localStorage.getItem(API_KEY_STORAGE);
+      if (!apiKey) return null;
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const resp = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: promptText }] }],
+          generationConfig: { responseMimeType: 'application/json', temperature: 0.3 }
+        })
+      });
+      if (!resp.ok) throw new Error(`Gemini HTTP ${resp.status}`);
+      const data = await resp.json();
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      return JSON.parse(text);
+    }
+
+    function computeLocalAdherence(days) {
+      let bSum = 0, bCount = 0, fSum = 0, fCount = 0;
+      days.forEach(d => {
+        if (d.done_barras !== null && d.done_barras !== undefined) {
+          bSum += d.meta_barras > 0 ? Math.min(1.2, d.done_barras / d.meta_barras) : 1;
+          bCount++;
+        }
+        if (d.done_flexoes !== null && d.done_flexoes !== undefined) {
+          fSum += d.meta_flexoes > 0 ? Math.min(1.2, d.done_flexoes / d.meta_flexoes) : 1;
+          fCount++;
+        }
+      });
+      return {
+        bPct: bCount ? Math.round((bSum / bCount) * 100) : 0,
+        fPct: fCount ? Math.round((fSum / fCount) * 100) : 0,
+        bCount,
+        fCount
+      };
+    }
+
+    async function recalculateRemainingDays() {
+      const btn = document.getElementById('recalcTodayBtn');
+      const days = state.months[currentMonth] || [];
+      if (!days.length) return;
+
+      const pastDays = days.slice(0, Math.max(1, currentDayIndex + 1));
+      const remaining = days.slice(currentDayIndex + 1);
+      if (!remaining.length) {
+        showAiNote('Você está no último dia do mês. Use "Gerar Próximo Mês" em Ajustes para recalcular o próximo ciclo.');
+        return;
+      }
+
+      if (btn) btn.textContent = 'Analisando histórico...';
+
+      const adh = computeLocalAdherence(pastDays);
+      const historySummary = pastDays.map(d => ({
+        dia: d.dia,
+        meta_barras: d.meta_barras,
+        feito_barras: d.done_barras ?? 0,
+        meta_flexoes: d.meta_flexoes,
+        feito_flexoes: d.done_flexoes ?? 0,
+        corrida_km: d.run_km ?? 0
+      }));
+
+      const apiKey = localStorage.getItem(API_KEY_STORAGE);
+      if (apiKey) {
+        try {
+          const prompt = `Você é um treinador de calistenia e corrida. Analise o histórico do usuário até o momento e recalcule APENAS os dias restantes (${remaining.map(r => r.dia).join(', ')}) do mês ${currentMonth}.
+Metas anuais: ${state.goals.barras} barras, ${state.goals.flexoes} flexões, corrida ${state.goals.run_km}km @ ${state.goals.run_pace}/km.
+Histórico realizado: ${JSON.stringify(historySummary)}
+REGRAS RÍGIDAS:
+- Se o cumprimento de barras ou flexões foi >= 90%, pode subir levemente a meta (+1 barra ou +1 a +2 flexões).
+- Se foi entre 60% e 89%, ESTAGNE (mantenha a meta igual para consolidar).
+- Se foi < 60% ou deixou dias zerados/sem fazer, REDUZA a meta (-1 barra ou -2 a -4 flexões, mínimo 2 barras e 8 flexões).
+- Trate barras e flexões de forma independente.
+Responda APENAS JSON válido no formato:
+{"resumo":"explicação curta em português (máx 2 frases)","dias":[{"dia":30,"meta_barras":3,"meta_flexoes":14,"foco":"texto curto"}]}`;
+
+          const result = await callGemini(prompt);
+          if (result && Array.isArray(result.dias)) {
+            result.dias.forEach(adj => {
+              const target = days.find(d => Number(d.dia) === Number(adj.dia));
+              if (target) {
+                target.meta_barras = Math.max(2, Math.min(state.goals.barras, Math.round(adj.meta_barras)));
+                target.meta_flexoes = Math.max(8, Math.min(state.goals.flexoes, Math.round(adj.meta_flexoes)));
+                if (adj.foco) target.foco = adj.foco;
+              }
+            });
+            persistState();
+            renderDay();
+            renderCalendar();
+            showAiNote(`✦ Gemini: ${result.resumo || 'Metas recalculadas com base no seu cumprimento.'}`);
+            if (btn) btn.textContent = '✦ Recalcular metas restantes com Gemini';
+            return;
+          }
+        } catch (err) {
+          console.error('Gemini error, falling back to local:', err);
+        }
+      }
+
+      // Fallback local inteligente (sobe / estagna / reduz)
+      const refB = pastDays[pastDays.length - 1].meta_barras;
+      const refF = pastDays[pastDays.length - 1].meta_flexoes;
+      let deltaB = 0, labelB = 'estagnadas';
+      if (adh.bCount === 0 || adh.bPct < 60) { deltaB = -1; labelB = 'reduzidas'; }
+      else if (adh.bPct >= 90) { deltaB = 1; labelB = 'aumentadas'; }
+
+      let deltaF = 0, labelF = 'estagnadas';
+      if (adh.fCount === 0 || adh.fPct < 60) { deltaF = -2; labelF = 'reduzidas'; }
+      else if (adh.fPct >= 90) { deltaF = 2; labelF = 'aumentadas'; }
+
+      remaining.forEach(d => {
+        d.meta_barras = Math.max(2, Math.min(state.goals.barras, refB + deltaB));
+        d.meta_flexoes = Math.max(8, Math.min(state.goals.flexoes, refF + deltaF));
+        d.foco = (deltaB < 0 || deltaF < 0) ? 'Retomada (carga reduzida)' : (deltaB === 0 && deltaF === 0 ? 'Estagnação / consolidação' : 'Progressão leve');
+      });
+
+      persistState();
+      renderDay();
+      renderCalendar();
+      showAiNote(`Ajuste local (configure sua chave Gemini em Ajustes): Barras ${labelB} (${adh.bPct}%) • Flexões ${labelF} (${adh.fPct}%).`);
+      if (btn) btn.textContent = '✦ Recalcular metas restantes com Gemini';
     }
 
     async function syncIntervals() {
@@ -1177,6 +1359,7 @@
       const key = document.getElementById('apiKeyInput').value.trim();
       if (key) localStorage.setItem(API_KEY_STORAGE, key);
       else localStorage.removeItem(API_KEY_STORAGE);
+      updateGeminiStatus();
     }
 
     function saveGoals() {
@@ -1197,46 +1380,85 @@
     }
 
     function generateFallbackMonth(days, daysInMonth) {
-      let bC = 0, bG = 0, fC = 0, fG = 0;
-      days.forEach(d => {
-        const sb = calcExerciseScore(d.done_barras, d.meta_barras);
-        if (sb.grade !== null) { bC++; bG += sb.grade; }
-        const sf = calcExerciseScore(d.done_flexoes, d.meta_flexoes);
-        if (sf.grade !== null) { fC++; fG += sf.grade; }
-      });
-      const avgB = bC ? bG / bC : 4;
-      const avgF = fC ? fG / fC : 4;
-      const stepB = avgB >= 4.5 ? 1 : 0;
-      const stepF = avgF >= 4.5 ? 3 : (avgF >= 3.5 ? 2 : 0);
+      const adh = computeLocalAdherence(days);
       const lastB = days.length ? days[days.length - 1].meta_barras : 4;
       const lastF = days.length ? days[days.length - 1].meta_flexoes : 18;
-      const baseB = Math.min(state.goals.barras, lastB + stepB);
-      const baseF = Math.min(state.goals.flexoes, lastF + stepF);
+      const stepB = adh.bPct >= 90 ? 1 : (adh.bPct < 60 ? -1 : 0);
+      const stepF = adh.fPct >= 90 ? 2 : (adh.fPct < 60 ? -2 : 0);
+      const baseB = Math.max(2, Math.min(state.goals.barras, lastB + stepB));
+      const baseF = Math.max(8, Math.min(state.goals.flexoes, lastF + stepF));
 
       return Array.from({ length: daysInMonth }, (_, i) => {
         const d = i + 1;
         const isLight = d % 7 === 0 || d % 7 === 4;
         return {
           dia: d,
-          meta_barras: isLight ? Math.max(2, baseB - 2) : baseB,
-          meta_flexoes: isLight ? Math.max(10, Math.round(baseF * 0.6)) : baseF,
-          foco: isLight ? 'Recuperação ativa' : 'Progressão mensal',
+          meta_barras: isLight ? Math.max(2, baseB - 1) : baseB,
+          meta_flexoes: isLight ? Math.max(8, Math.round(baseF * 0.65)) : baseF,
+          foco: isLight ? 'Recuperação ativa' : (stepB < 0 || stepF < 0 ? 'Retomada controlada' : (stepB === 0 && stepF === 0 ? 'Consolidação' : 'Progressão mensal')),
           done_barras: null, done_flexoes: null, run_km: null, run_min: null
         };
       });
     }
 
-    function generateNextMonth() {
-      const statusEl = document.getElementById('generateStatus');
-      statusEl.classList.remove('hidden');
+    async function generateNextMonth() {
+      const btn = document.getElementById('generateNextBtn');
       const { key: nextKey, daysInMonth } = getNextMonthInfo(currentMonth);
-      state.months[nextKey] = generateFallbackMonth(state.months[currentMonth], daysInMonth);
+      const days = state.months[currentMonth] || [];
+      const apiKey = localStorage.getItem(API_KEY_STORAGE);
+
+      if (btn) btn.textContent = 'Gerando próximo mês...';
+
+      if (apiKey) {
+        try {
+          const history = days.map(d => ({
+            dia: d.dia,
+            mb: d.meta_barras, fb: d.done_barras ?? 0,
+            mf: d.meta_flexoes, ff: d.done_flexoes ?? 0,
+            km: d.run_km ?? 0
+          }));
+          const prompt = `Você é um treinador de calistenia e corrida. Gere o plano completo do mês ${nextKey} (${daysInMonth} dias) baseado no desempenho do mês ${currentMonth}.
+Metas anuais: ${state.goals.barras} barras, ${state.goals.flexoes} flexões, corrida ${state.goals.run_km}km @ ${state.goals.run_pace}/km.
+Histórico do mês anterior: ${JSON.stringify(history)}
+REGRAS:
+- Se cumprimento >= 90%, progrida levemente.
+- Se entre 60% e 89%, ESTAGNE.
+- Se < 60% ou não fez, REDUZA a meta (mínimo 2 barras e 8 flexões).
+- Inclua dias mais leves de recuperação ativa.
+Responda APENAS JSON válido:
+{"resumo":"explicação curta","dias":[{"dia":1,"meta_barras":4,"meta_flexoes":18,"foco":"texto curto"}]}`;
+
+          const result = await callGemini(prompt);
+          if (result && Array.isArray(result.dias) && result.dias.length >= 20) {
+            state.months[nextKey] = result.dias.map((x, idx) => ({
+              dia: Number(x.dia || idx + 1),
+              meta_barras: Math.max(2, Math.min(state.goals.barras, Math.round(x.meta_barras))),
+              meta_flexoes: Math.max(8, Math.min(state.goals.flexoes, Math.round(x.meta_flexoes))),
+              foco: x.foco || 'Treino diário',
+              done_barras: null, done_flexoes: null, run_km: null, run_min: null
+            }));
+            persistState();
+            currentMonth = nextKey;
+            currentDayIndex = 0;
+            populateMonthSelect();
+            renderAll();
+            showAiNote(`✦ Gemini (${formatMonthLabel(nextKey)}): ${result.resumo || 'Plano gerado com sucesso!'}`);
+            if (btn) btn.textContent = 'Gerar Próximo Mês com Gemini';
+            return;
+          }
+        } catch (err) {
+          console.error('Gemini next month error:', err);
+        }
+      }
+
+      state.months[nextKey] = generateFallbackMonth(days, daysInMonth);
       persistState();
       currentMonth = nextKey;
       currentDayIndex = 0;
       populateMonthSelect();
       renderAll();
-      statusEl.textContent = `✓ ${formatMonthLabel(nextKey)} gerado com progressões independentes para barras e flexões!`;
+      showAiNote(`✓ ${formatMonthLabel(nextKey)} gerado (modo local). Adicione sua chave Gemini em Ajustes para análise avançada.`);
+      if (btn) btn.textContent = 'Gerar Próximo Mês com Gemini';
     }
 
     function exportCSV() {
@@ -1259,6 +1481,7 @@
         document.getElementById('goalRunKm').value = state.goals.run_km;
         document.getElementById('goalRunPace').value = state.goals.run_pace;
         updateHeaderGoals();
+        updateGeminiStatus();
 
         const savedId = localStorage.getItem(IC_ATHLETE_KEY);
         const savedKey = localStorage.getItem(IC_API_KEY);
