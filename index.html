@@ -547,9 +547,9 @@
             <div id="bioSleepHours" class="s">Duração: —</div>
           </div>
           <div class="h-tile">
-            <div class="k">VO2 Máx</div>
-            <div id="bioVo2" class="v" style="color:var(--accent);">—</div>
-            <div class="s">Capacidade aeróbica</div>
+            <div class="k">Peso</div>
+            <div id="bioWeight" class="v" style="color:var(--accent);">—</div>
+            <div class="s">kg registrados</div>
           </div>
           <div class="h-tile">
             <div class="k">FC Repouso</div>
@@ -557,9 +557,9 @@
             <div class="s">bpm acordado</div>
           </div>
           <div class="h-tile">
-            <div class="k">FC no Sono</div>
-            <div id="bioSleepHr" class="v" style="color:var(--cyan);">—</div>
-            <div class="s">bpm média sono</div>
+            <div class="k">Fadiga (ATL)</div>
+            <div id="bioFatigue" class="v" style="color:var(--orange);">—</div>
+            <div class="s">carga recente</div>
           </div>
         </div>
         <div id="lastSyncHoje" class="sync-stamp">Última sincronização: nunca</div>
@@ -977,9 +977,9 @@
       const w = state.wellness[dateIso] || {};
       document.getElementById('bioSleepScore').textContent = w.sleepScore ?? '—';
       document.getElementById('bioSleepHours').textContent = w.sleepSecs ? `Duração: ${(w.sleepSecs / 3600).toFixed(1)}h` : 'Duração: —';
-      document.getElementById('bioVo2').textContent = w.vo2max ?? '—';
+      document.getElementById('bioWeight').textContent = (w.weight !== null && w.weight !== undefined) ? `${Number(w.weight).toFixed(1)}` : '—';
       document.getElementById('bioRhr').textContent = w.restingHR ? `${w.restingHR}` : '—';
-      document.getElementById('bioSleepHr').textContent = w.sleepHR ? `${w.sleepHR}` : '—';
+      document.getElementById('bioFatigue').textContent = (w.atl !== null && w.atl !== undefined) ? `${Math.round(w.atl)}` : '—';
 
       if (state.lastAiNote) {
         const h = document.getElementById('aiFeedbackHoje');
@@ -1085,7 +1085,6 @@ Responda APENAS JSON válido no formato:
         }
       }
 
-      // Fallback local inteligente (sobe / estagna / reduz)
       const refB = pastDays[pastDays.length - 1].meta_barras;
       const refF = pastDays[pastDays.length - 1].meta_flexoes;
       let deltaB = 0, labelB = 'estagnadas';
@@ -1144,8 +1143,8 @@ Responda APENAS JSON válido no formato:
               sleepScore: item.sleepScore ?? null,
               sleepSecs: item.sleepSecs ?? null,
               restingHR: item.restingHR ?? null,
-              vo2max: item.vo2max ?? null,
-              sleepHR: item.sleepAvgHR ?? item.minHR ?? null
+              weight: item.weight ?? null,
+              atl: item.atl ?? null
             };
           }
         });
