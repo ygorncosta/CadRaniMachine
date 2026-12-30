@@ -352,10 +352,19 @@
     .badge.good { background: rgba(0, 210, 133, 0.16); color: var(--accent); }
     .badge.warn { background: rgba(255, 140, 58, 0.16); color: var(--orange); }
 
-    .bar-chart { display: flex; align-items: flex-end; gap: 6px; height: 130px; padding-top: 14px; overflow-x: auto; }
-    .bar-col { min-width: 24px; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
+    .chart-section-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-top: 10px;
+      margin-bottom: 2px;
+    }
+    .bar-chart { display: flex; align-items: flex-end; gap: 5px; height: 110px; padding-top: 10px; overflow-x: auto; padding-bottom: 4px; }
+    .bar-col { min-width: 22px; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; height: 100%; justify-content: flex-end; }
     .bar-val { font-size: 9px; color: var(--text); font-weight: 700; }
-    .bar-done { width: 12px; border-radius: 4px; min-height: 2px; }
+    .bar-done { width: 11px; border-radius: 4px; min-height: 2px; }
     .bar-day { font-size: 9px; color: var(--muted); white-space: nowrap; }
 
     .sync-stamp {
@@ -540,10 +549,10 @@
       <div id="activitiesList"></div>
     </section>
 
-    <!-- ABA 3: EVOLUÇÃO (SEMANA / MÊS / TOTAL) -->
+    <!-- ABA 3: EVOLUÇÃO (DIÁRIO + ACUMULADO/SOMA) -->
     <section id="tab-evolucao" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
       <div class="card">
-        <div class="hero-label">Período dos Gráficos</div>
+        <div class="hero-label">Período do Gráfico de Soma</div>
         <div class="seg-bar">
           <button type="button" class="seg-btn active" id="seg-semana" onclick="setChartPeriod('semana')">Semana</button>
           <button type="button" class="seg-btn" id="seg-mes" onclick="setChartPeriod('mes')">Mês</button>
@@ -566,18 +575,30 @@
         </div>
       </div>
 
+      <!-- CORRIDA: DIÁRIO + SOMA -->
       <div class="card">
-        <div class="metric-title" style="margin-bottom:4px;"><span class="dot" style="background:var(--accent);"></span>Corrida (km)</div>
+        <div class="metric-title"><span class="dot" style="background:var(--accent);"></span>Corrida (km)</div>
+        <div class="chart-section-label">Por dia (mês atual)</div>
+        <div id="chartCorridaDia" class="bar-chart"></div>
+        <div class="chart-section-label">Soma acumulada (<span class="period-label">Semana</span>)</div>
         <div id="chartCorrida" class="bar-chart"></div>
       </div>
 
+      <!-- BARRAS: DIÁRIO + SOMA -->
       <div class="card">
-        <div class="metric-title" style="margin-bottom:4px;"><span class="dot" style="background:var(--cyan);"></span>Barras Fixas (reps)</div>
+        <div class="metric-title"><span class="dot" style="background:var(--cyan);"></span>Barras Fixas (reps)</div>
+        <div class="chart-section-label">Por dia (mês atual)</div>
+        <div id="chartBarrasDia" class="bar-chart"></div>
+        <div class="chart-section-label">Soma acumulada (<span class="period-label">Semana</span>)</div>
         <div id="chartBarras" class="bar-chart"></div>
       </div>
 
+      <!-- FLEXÕES: DIÁRIO + SOMA -->
       <div class="card">
-        <div class="metric-title" style="margin-bottom:4px;"><span class="dot" style="background:var(--orange);"></span>Flexões (reps)</div>
+        <div class="metric-title"><span class="dot" style="background:var(--orange);"></span>Flexões (reps)</div>
+        <div class="chart-section-label">Por dia (mês atual)</div>
+        <div id="chartFlexoesDia" class="bar-chart"></div>
+        <div class="chart-section-label">Soma acumulada (<span class="period-label">Semana</span>)</div>
         <div id="chartFlexoes" class="bar-chart"></div>
       </div>
     </section>
@@ -1014,6 +1035,8 @@
         const btn = document.getElementById(`seg-${p}`);
         if (btn) btn.classList.toggle('active', p === period);
       });
+      const labelMap = { semana: 'Semana', mes: 'Mês', total: 'Total' };
+      document.querySelectorAll('.period-label').forEach(el => { el.textContent = labelMap[period]; });
       renderStats();
     }
 
@@ -1070,7 +1093,7 @@
       const maxVal = Math.max(1, ...items.map(i => i[key] || 0));
       el.innerHTML = items.map(i => {
         const val = i[key] || 0;
-        const h = Math.round((val / maxVal) * 86);
+        const h = Math.round((val / maxVal) * 72);
         const labelVal = isDecimal ? val.toFixed(1) : val;
         return `
           <div class="bar-col">
@@ -1095,10 +1118,21 @@
       document.getElementById('totBarras').textContent = tB;
       document.getElementById('totFlexoes').textContent = tF;
 
-      const series = getSeriesByPeriod();
-      renderSimpleBarChart('chartCorrida', series, 'run_km', '#00d285', true);
-      renderSimpleBarChart('chartBarras', series, 'barras', '#21c4f3', false);
-      renderSimpleBarChart('chartFlexoes', series, 'flexoes', '#ff8c3a', false);
+      const dailySeries = (state.months[currentMonth] || []).map(d => ({
+        label: String(d.dia).padStart(2, '0'),
+        run_km: Number(d.run_km || 0),
+        barras: Number(d.done_barras || 0),
+        flexoes: Number(d.done_flexoes || 0)
+      }));
+
+      renderSimpleBarChart('chartCorridaDia', dailySeries, 'run_km', '#00d285', true);
+      renderSimpleBarChart('chartBarrasDia', dailySeries, 'barras', '#21c4f3', false);
+      renderSimpleBarChart('chartFlexoesDia', dailySeries, 'flexoes', '#ff8c3a', false);
+
+      const sumSeries = getSeriesByPeriod();
+      renderSimpleBarChart('chartCorrida', sumSeries, 'run_km', '#00d285', true);
+      renderSimpleBarChart('chartBarras', sumSeries, 'barras', '#21c4f3', false);
+      renderSimpleBarChart('chartFlexoes', sumSeries, 'flexoes', '#ff8c3a', false);
     }
 
     function renderCalendar() {
